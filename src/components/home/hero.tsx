@@ -1,7 +1,8 @@
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, Sparkles } from "lucide-react";
 import { school } from "@/data/school";
+import { basePath } from "@/lib/utils";
 import { ButtonLink } from "../ui/button";
 import { HeroSceneLazy } from "./hero-scene-lazy";
 
@@ -22,26 +23,38 @@ const facts = [
 ];
 
 /**
- * Full-bleed unified 3D hero.
- * The real Vivekananda Rock Memorial & Thiruvalluvar Statue photo lives INSIDE
- * the single 3D HeroScene stage so the rotating sunbeams, orbital rings, and
- * parallax sky shine directly BEHIND the monuments with zero visual separation.
+ * Unified 3D Kanyakumari School Hero:
+ * - Desktop: Full-bleed custom 3D Kanyakumari school campus & sunrise scene
+ *   with mouse depth parallax, crisp text on the twilight left side, and zero
+ *   blocking cards covering the campus or monuments.
+ * - Mobile: Full uncropped 16:10 framed 3D school showcase card right beneath
+ *   the CTAs so the entire school campus, students, Vivekananda Rock Memorial,
+ *   and Thiruvalluvar Statue shine clearly with no awkward edge cropping.
  */
 export function Hero() {
   return (
     <section className="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ocean-950 text-white">
-      {/* Unified full-bleed 3D stage + Vivekananda Rock Memorial & Thiruvalluvar Statue */}
-      <div aria-hidden className="absolute inset-0 -z-20">
+      {/* Desktop full-bleed 3D Kanyakumari school scene */}
+      <div aria-hidden className="absolute inset-0 -z-20 hidden lg:block">
         <HeroSceneLazy />
       </div>
 
-      {/* Directional scrims keep left typography crisp while keeping monuments open */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ocean-950/90 via-ocean-950/52 to-transparent" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ocean-950 via-ocean-950/24 to-ocean-950/42" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-ocean-950/25 sm:bg-transparent" />
+      {/* Mobile atmospheric navy-to-gold sky gradient */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-20 lg:hidden"
+        style={{
+          background:
+            "radial-gradient(85% 55% at 50% 62%, rgba(255, 198, 72, 0.22) 0%, rgba(24, 58, 146, 0.45) 45%, transparent 78%), linear-gradient(175deg, #07122c 0%, #0e2458 55%, #091839 100%)",
+        }}
+      />
 
-      <div className="container-x relative flex flex-1 flex-col justify-end pt-28 pb-24 sm:pt-36 sm:pb-14">
-        <div className="text-shadow-hero max-w-3xl">
+      {/* Gentle left-side scrim on desktop keeps headline crisp while campus stays vivid */}
+      <div aria-hidden className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-ocean-950/80 via-ocean-950/32 to-transparent lg:block" />
+      <div aria-hidden className="absolute inset-0 -z-10 hidden bg-gradient-to-t from-ocean-950/90 via-transparent to-ocean-950/35 lg:block" />
+
+      <div className="container-x relative flex flex-1 flex-col justify-center pt-24 pb-24 sm:pt-32 sm:pb-16 lg:justify-end lg:pt-36 lg:pb-12">
+        <div className="text-shadow-hero max-w-2xl">
           {/* Glassmorphic admissions status badge */}
           <p className="rise glass-gold inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 font-sans text-[11px] font-semibold tracking-[0.2em] uppercase">
             <span className="relative flex size-2">
@@ -51,7 +64,7 @@ export function Hero() {
             <span className="hidden sm:inline">Kanyakumari Public School · </span>Admissions {school.admissionsYear}
           </p>
 
-          <h1 className="mt-5 max-w-4xl text-[2.6rem] leading-[1.08] font-medium tracking-[-0.02em] text-white min-[400px]:text-[3rem] sm:mt-6 sm:text-7xl lg:text-[5.25rem] xl:text-[6rem]">
+          <h1 className="mt-5 text-[2.45rem] leading-[1.08] font-medium tracking-[-0.02em] text-white min-[400px]:text-[2.85rem] sm:mt-6 sm:text-6xl lg:text-[5rem] xl:text-[5.65rem]">
             {words.map((w, i) => (
               <React.Fragment key={w.t}>
                 <span className="kinetic-word">
@@ -73,18 +86,18 @@ export function Hero() {
             ))}
           </h1>
 
-          <p className="rise rise-2 mt-6 max-w-xl text-base leading-relaxed text-white/92 sm:mt-7 sm:text-xl">
+          <p className="rise rise-2 mt-5 max-w-lg text-[15.5px] leading-relaxed text-white/92 sm:mt-6 sm:text-lg lg:text-xl">
             An English-medium ICSE and ISC school for boys and girls, from Nursery to Grade 12. Trusted by Kanyakumari&apos;s
             families for more than four decades.
           </p>
 
-          <div className="rise rise-3 mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 sm:mt-9">
+          <div className="rise rise-3 mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-8">
             <ButtonLink href="/admissions#enquiry" size="lg" className="w-full justify-center min-[400px]:w-auto">
               Book a Campus Visit <ArrowRight />
             </ButtonLink>
             <Link
               href="/about"
-              className="group glass-dark inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-[15px] font-medium text-white transition-[background-color,border-color,transform] duration-300 hover:border-sunrise-300/60 hover:bg-white/15 active:scale-[0.97]"
+              className="group glass-dark inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium text-white transition-[background-color,border-color,transform] duration-300 hover:border-sunrise-300/60 hover:bg-white/15 active:scale-[0.97] min-[400px]:w-auto"
             >
               <span>Discover our story</span>
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -92,8 +105,35 @@ export function Hero() {
           </div>
         </div>
 
+        {/* Mobile & Tablet: Uncropped 3D Kanyakumari School showcase frame */}
+        <div className="rise rise-2 relative mt-8 lg:hidden">
+          <div className="animate-float-a relative overflow-hidden rounded-[22px] border border-white/25 bg-ocean-950 shadow-[0_32px_64px_-22px_rgba(3,10,30,0.9),0_0_40px_-10px_rgba(255,202,58,0.28)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`${basePath}/photos/kanyakumari-school-hero.jpg`}
+              alt="Kanyakumari Public School campus at dawn with students walking toward the veranda, overlooking Vivekananda Rock Memorial and Thiruvalluvar Statue"
+              width={1600}
+              height={900}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="aspect-[16/10] w-full object-cover object-center"
+            />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ocean-950/75 via-transparent to-transparent" />
+            <div className="glass-obsidian absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-white">
+              <div className="flex items-center gap-2">
+                <Sparkles aria-hidden className="size-3.5 shrink-0 text-sunrise-300" />
+                <span className="text-[11px] font-semibold tracking-[0.14em] uppercase">
+                  ICSE · ISC Campus · Est. 1980
+                </span>
+              </div>
+              <span className="text-[11px] text-sunrise-200">Kanyakumari</span>
+            </div>
+          </div>
+        </div>
+
         {/* Frosted obsidian glassmorphic facts dock */}
-        <dl className="rise rise-3 glass-obsidian mt-10 grid grid-cols-2 rounded-2xl p-2 sm:mt-14 lg:grid-cols-4">
+        <dl className="rise rise-3 glass-obsidian mt-8 grid grid-cols-2 rounded-2xl p-2 sm:mt-12 lg:grid-cols-4">
           {facts.map((f, i) => (
             <div
               key={f.k}
@@ -104,7 +144,7 @@ export function Hero() {
               <dt className="text-[10.5px] font-semibold tracking-[0.2em] text-sunrise-200/85 uppercase transition-colors group-hover:text-sunrise-200">
                 {f.k}
               </dt>
-              <dd className="mt-1.5 font-heading text-base text-white sm:text-xl">{f.v}</dd>
+              <dd className="mt-1.5 font-heading text-base font-medium text-white sm:text-xl">{f.v}</dd>
             </div>
           ))}
         </dl>

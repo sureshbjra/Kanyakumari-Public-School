@@ -71,8 +71,8 @@
     @apply bg-white font-sans text-[15.5px] text-slate-600 antialiased sm:text-base;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
-    /* room for the sticky contact bar on phones */
-    padding-bottom: calc(3.25rem + env(safe-area-inset-bottom));
+    /* room for the floating interactive contact dock on phones */
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
   }
   @media (min-width: 768px) {
     body { padding-bottom: 0; }
