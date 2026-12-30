@@ -7,7 +7,7 @@ import { Tbc } from "./ui/tbc";
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="grain surface-royal relative overflow-hidden pb-10 text-white/75">
+    <footer className="grain surface-royal relative overflow-hidden pb-24 text-white/75 md:pb-10">
       <div className="container-x relative pt-20 sm:pt-24">
         <div className="flex flex-col gap-10 border-b border-white/10 pb-14 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">

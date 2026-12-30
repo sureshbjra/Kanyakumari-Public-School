@@ -14,9 +14,9 @@ export function NewsList() {
   return (
     <div>
       <LayoutGroup id="news">
-        <div className="flex flex-wrap gap-x-8 gap-y-2 border-b border-ocean-100">
+        <div className="flex flex-nowrap gap-x-6 gap-y-2 overflow-x-auto border-b border-ocean-100 [scrollbar-width:none] sm:flex-wrap sm:gap-x-8">
           {cats.map((c) => (
-            <button key={c} onClick={() => setCat(c)} className={cn("relative pb-3.5 text-[15px] font-medium transition-colors duration-300", cat === c ? "text-ocean-950" : "text-slate-500 hover:text-ocean-900")}>
+            <button key={c} onClick={() => setCat(c)} className={cn("relative whitespace-nowrap pb-3.5 text-[15px] font-medium transition-colors duration-300", cat === c ? "text-ocean-950" : "text-slate-500 hover:text-ocean-900")}>
               {cat === c && <motion.span layoutId="news-pill" transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-x-0 -bottom-px h-0.5 bg-sunrise-500" />}
               <span className="relative">{c}</span>
             </button>
@@ -32,7 +32,7 @@ export function NewsList() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="group"
             >
               <div className="lift aspect-[4/3] overflow-hidden rounded-2xl">

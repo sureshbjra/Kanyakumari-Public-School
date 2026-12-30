@@ -23,7 +23,7 @@ export default function AcademicsPage() {
           <SectionHeading eyebrow="School levels" title={<>Five stages, <span className="text-gradient-sun">one journey</span></>} />
           <Stagger className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {academics.levels.map((l, i) => (
-              <StaggerItem key={l.id} className={`group overflow-hidden rounded-2xl border border-ocean-100 p-8 shadow-[0_12px_32px_-20px_rgba(16,38,94,0.35)] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-10 ${i === 4 ? "grain surface-royal relative text-white md:col-span-2" : "relative bg-white hover:z-10 hover:-translate-y-1 hover:shadow-[0_28px_60px_-24px_rgba(16,38,94,0.45)]"}`}>
+              <StaggerItem key={l.id} className={`group overflow-hidden rounded-2xl border border-ocean-100 p-6 shadow-[0_12px_32px_-20px_rgba(16,38,94,0.35)] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-10 ${i === 4 ? "grain surface-royal relative text-white md:col-span-2" : "relative bg-white hover:z-10 hover:-translate-y-1 hover:shadow-[0_28px_60px_-24px_rgba(16,38,94,0.45)]"}`}>
                 <p className={`text-[11px] font-semibold tracking-[0.2em] uppercase ${i === 4 ? "text-sunrise-300" : "text-sunrise-600"}`}>{l.grades}</p>
                 <h3 className={`mt-3 text-[1.6rem] font-normal ${i === 4 ? "text-white" : ""}`}>
                   {l.label}

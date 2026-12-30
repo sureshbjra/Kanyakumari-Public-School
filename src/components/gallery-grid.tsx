@@ -45,7 +45,7 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
     <div>
       {showFilters && (
         <LayoutGroup id="gallery-filter">
-          <div role="tablist" aria-label="Filter gallery" className="mx-auto flex w-fit flex-wrap justify-center gap-x-8 gap-y-2 border-b border-ocean-100">
+          <div role="tablist" aria-label="Filter gallery" className="mx-auto flex w-full max-w-fit flex-nowrap justify-start gap-x-6 overflow-x-auto border-b border-ocean-100 px-1 [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:gap-x-8">
             {filters.map((f) => (
               <button
                 key={f}
@@ -53,7 +53,7 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
                 aria-selected={filter === f}
                 onClick={() => setFilter(f)}
                 className={cn(
-                  "relative pb-3.5 text-[15px] font-medium transition-colors duration-300",
+                  "relative whitespace-nowrap pb-3.5 text-[15px] font-medium transition-colors duration-300",
                   filter === f ? "text-ocean-950" : "text-slate-500 hover:text-ocean-900",
                 )}
               >

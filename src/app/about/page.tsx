@@ -32,7 +32,7 @@ export default function AboutPage() {
           <Reveal delay={0.15} className="lg:col-span-5 lg:pt-24">
             <ol className="border-t border-ocean-100">
               {about.milestones.map((m) => (
-                <li key={m.year} className="grid grid-cols-[6rem_1fr] gap-4 border-b border-ocean-100 py-6">
+                <li key={m.year} className="grid grid-cols-[5rem_1fr] gap-4 border-b border-ocean-100 py-5 sm:grid-cols-[6rem_1fr] sm:py-6">
                   <p className="font-heading text-2xl text-ocean-950">{m.year}</p>
                   <p className="pt-1 leading-relaxed text-slate-600">{m.text}</p>
                 </li>

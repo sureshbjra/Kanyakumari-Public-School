@@ -36,7 +36,7 @@ export default function AdmissionsPage() {
             <h2 className="mt-5 text-[2rem] font-normal sm:text-[2.4rem]">Who can apply</h2>
             <dl className="mt-8 border-t border-ocean-200/70">
               {admissions.eligibility.map((e) => (
-                <div key={e.grade} className="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-ocean-200/70 py-4 text-[15px]">
+                <div key={e.grade} className="grid grid-cols-1 gap-1 border-b border-ocean-200/70 py-4 text-[15px] sm:grid-cols-[8.5rem_1fr] sm:gap-4">
                   <dt className="font-medium text-ocean-950">{e.grade}</dt>
                   <dd className="text-slate-600">{e.rule}</dd>
                 </div>

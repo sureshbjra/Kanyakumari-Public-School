@@ -5,6 +5,7 @@ import "./globals.css";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { ScrollProgress } from "@/components/scroll-progress";
+import { RouteLoader } from "@/components/route-loader";
 import { MobileActionBar } from "@/components/mobile-action-bar";
 import { SchoolJsonLd } from "@/components/json-ld";
 import { school } from "@/data/school";
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <Providers>
           <ScrollProgress />
+          <RouteLoader />
           <Navbar />
           <main id="main">{children}</main>
           <Footer />

@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, Phone, X } from "lucide-react";
 import { nav, school, telHref } from "@/data/school";
 import { ButtonLink } from "./ui/button";
 import { Crest } from "./ui/icons";
@@ -84,6 +84,7 @@ export function Navbar() {
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  prefetch
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
                     "group relative inline-block rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors duration-300",
@@ -110,15 +111,34 @@ export function Navbar() {
             <ButtonLink href="/admissions#enquiry" size="sm" className="hidden sm:inline-flex">
               Admissions {school.admissionsYear}
             </ButtonLink>
-            <button
+            <motion.button
               type="button"
-              onClick={() => setOpen(true)}
-              className="grid size-11 place-items-center rounded-full border border-white/25 text-white transition hover:border-white xl:hidden"
-              aria-label="Open menu"
+              whileHover={{ scale: 1.06 }}
+              whileTap={{ scale: 0.9 }}
+              transition={{ type: "spring", stiffness: 420, damping: 22 }}
+              onClick={() => setOpen((o) => !o)}
+              className="group glass-dark relative grid size-10 shrink-0 place-items-center rounded-full border border-white/25 text-white shadow-[0_8px_24px_-8px_rgba(3,10,30,0.75)] transition-[border-color,box-shadow] duration-300 hover:border-sunrise-300 hover:shadow-[0_0_20px_-4px_rgba(255,202,58,0.6)] sm:size-11 xl:hidden"
+              aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
             >
-              <Menu className="size-5" />
-            </button>
+              <span className="relative flex h-4 w-5 flex-col items-end justify-between">
+                <motion.span
+                  animate={open ? { rotate: 45, y: 7, width: "100%" } : { rotate: 0, y: 0, width: "100%" }}
+                  transition={{ type: "spring", stiffness: 360, damping: 24 }}
+                  className="block h-[2px] rounded-full bg-white transition-colors group-hover:bg-sunrise-200"
+                />
+                <motion.span
+                  animate={open ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
+                  transition={{ duration: 0.2 }}
+                  className="block h-[2px] w-3.5 rounded-full bg-sunrise-300 transition-[width] duration-300 group-hover:w-full"
+                />
+                <motion.span
+                  animate={open ? { rotate: -45, y: -7, width: "100%" } : { rotate: 0, y: 0, width: "100%" }}
+                  transition={{ type: "spring", stiffness: 360, damping: 24 }}
+                  className="block h-[2px] rounded-full bg-white transition-colors group-hover:bg-sunrise-200"
+                />
+              </span>
+            </motion.button>
           </div>
         </nav>
       </header>
@@ -126,15 +146,25 @@ export function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-[60] xl:hidden"
+            className="fixed inset-0 z-[60] [perspective:1400px] xl:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.3, delay: 0.1 } }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, transition: { duration: 0.22 } }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div role="dialog" aria-modal="true" aria-label="Menu" className="grain surface-royal absolute inset-0 overflow-y-auto text-white">
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu"
+              initial={{ opacity: 0, rotateY: -20, scale: 0.95, x: 40 }}
+              animate={{ opacity: 1, rotateY: 0, scale: 1, x: 0 }}
+              exit={{ opacity: 0, rotateY: 16, scale: 0.96, x: 30 }}
+              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformOrigin: "right center", transformStyle: "preserve-3d" }}
+              className="grain surface-royal absolute inset-0 overflow-y-auto text-white will-change-transform"
+            >
               {/* Soft glow behind the links */}
-              <div aria-hidden className="pointer-events-none absolute -top-32 -right-24 hidden size-[28rem] md:block rounded-full bg-sunrise-400/20 blur-3xl" />
+              <div aria-hidden className="pointer-events-none absolute -top-32 -right-24 hidden size-[28rem] rounded-full bg-sunrise-400/20 blur-3xl md:block" />
               <div className="container-x relative flex min-h-full flex-col pb-8">
                 <div className="flex h-16 items-center justify-between sm:h-20">
                   <span className="flex min-w-0 items-center gap-2.5 font-heading text-[clamp(13px,3.9vw,18px)] font-semibold">
@@ -143,10 +173,11 @@ export function Navbar() {
                   <motion.button
                     type="button"
                     onClick={() => setOpen(false)}
-                    initial={{ rotate: -90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                    className="grid size-11 place-items-center rounded-full border border-white/25 transition hover:border-sunrise-300 hover:text-sunrise-300"
+                    initial={{ rotate: -180, scale: 0.6, opacity: 0 }}
+                    animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                    whileTap={{ rotate: 90, scale: 0.9 }}
+                    transition={{ type: "spring", stiffness: 280, damping: 20 }}
+                    className="glass-dark grid size-11 shrink-0 place-items-center rounded-full border border-white/25 transition hover:border-sunrise-300 hover:text-sunrise-300"
                     aria-label="Close menu"
                   >
                     <X className="size-5" />
@@ -159,38 +190,45 @@ export function Navbar() {
                     animate="open"
                     exit="closed"
                     variants={{
-                      open: { transition: { staggerChildren: 0.06, delayChildren: 0.12 } },
-                      closed: { transition: { staggerChildren: 0.03, staggerDirection: -1 } },
+                      open: { transition: { staggerChildren: 0.04, delayChildren: 0.06 } },
+                      closed: { transition: { staggerChildren: 0.02, staggerDirection: -1 } },
                     }}
+                    className="[perspective:900px]"
                   >
                     {nav.map((item, i) => (
                       <li key={item.href} className="overflow-hidden">
                         <motion.div
-                          variants={{ open: { y: 0, opacity: 1 }, closed: { y: "100%", opacity: 0 } }}
-                          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                          variants={{
+                            open: { y: 0, opacity: 1, rotateX: 0 },
+                            closed: { y: "70%", opacity: 0, rotateX: -38 },
+                          }}
+                          style={{ transformOrigin: "bottom center" }}
+                          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
                         >
                           <Link
                             href={item.href}
+                            prefetch
+                            onClick={() => setOpen(false)}
                             aria-current={isActive(item.href) ? "page" : undefined}
                             className="group flex items-baseline gap-4 py-2.5 sm:py-3"
                           >
                             <span className="w-7 font-mono text-[11px] tracking-widest text-sunrise-300/80">{String(i + 1).padStart(2, "0")}</span>
                             <span
                               className={cn(
-                                "relative font-heading text-[2rem] leading-tight transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 sm:text-5xl",
-                                isActive(item.href) ? "text-sunrise-300 italic" : "text-white",
+                                "relative font-heading text-[1.95rem] font-semibold leading-tight transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 sm:text-5xl",
+                                isActive(item.href) ? "kinetic-shimmer italic" : "text-white",
                               )}
                             >
                               {item.label}
                               <span
                                 aria-hidden
                                 className={cn(
-                                  "absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-sunrise-400 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                                  "absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-sunrise-400 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
                                   isActive(item.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
                                 )}
                               />
                             </span>
-                            <ArrowRight className="ml-auto size-5 -translate-x-2 text-sunrise-300 opacity-0 transition duration-500 group-hover:translate-x-0 group-hover:opacity-100" />
+                            <ArrowRight className="ml-auto size-5 -translate-x-2 text-sunrise-300 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
                           </Link>
                         </motion.div>
                       </li>
@@ -198,26 +236,26 @@ export function Navbar() {
                   </motion.ul>
 
                   <motion.div
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, y: 16, rotateX: -12 }}
+                    animate={{ opacity: 1, y: 0, rotateX: 0 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.6, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.4, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
                     className="flex flex-col gap-5 md:justify-end"
                   >
-                    <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-6">
+                    <div className="glass-obsidian rounded-2xl p-6">
                       <p className="eyebrow text-sunrise-300">Admissions {school.admissionsYear}</p>
-                      <p className="mt-3 font-heading text-2xl leading-snug">Nursery to Grade 12, ICSE and ISC.</p>
-                      <ButtonLink href="/admissions#enquiry" size="lg" className="mt-5 w-full">
+                      <p className="mt-3 font-heading text-2xl font-semibold leading-snug text-white">Nursery to Grade 12, ICSE and ISC.</p>
+                      <ButtonLink href="/admissions#enquiry" size="lg" className="mt-5 w-full" onClick={() => setOpen(false)}>
                         Book a Campus Visit <ArrowRight />
                       </ButtonLink>
                     </div>
-                    <a href={telHref(school.mobile)} className="flex min-h-11 items-center justify-center gap-2 text-sm text-white/80 transition hover:text-white md:justify-start">
+                    <a href={telHref(school.mobile)} className="flex min-h-11 items-center justify-center gap-2 text-sm text-white/85 transition hover:text-white md:justify-start">
                       <Phone className="size-4 text-sunrise-300" /> {school.mobile}
                     </a>
                   </motion.div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

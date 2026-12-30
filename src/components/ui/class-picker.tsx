@@ -169,11 +169,12 @@ export function ClassPicker({
             id={listId}
             role="listbox"
             aria-label="Class seeking admission"
-            initial={{ opacity: 0, y: -6, scale: 0.98 }}
+            initial={{ opacity: 0, y: -6, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -4, scale: 0.98 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute right-0 left-0 z-50 mt-2 max-h-[min(360px,55vh)] overflow-y-auto rounded-2xl border border-ocean-200/80 bg-white/98 p-3 shadow-[0_24px_56px_-18px_rgba(10,24,56,0.35),0_4px_12px_-4px_rgba(10,24,56,0.08)] backdrop-blur-xl sm:right-0 sm:left-auto sm:w-[340px]"
+            exit={{ opacity: 0, y: -4, scale: 0.97 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            style={{ backgroundColor: "#ffffff" }}
+            className="absolute right-0 left-0 z-[70] mt-2 max-h-[min(360px,55vh)] overflow-y-auto rounded-2xl border border-ocean-200 bg-white p-3.5 shadow-[0_28px_64px_-16px_rgba(10,24,56,0.42),0_6px_16px_-4px_rgba(10,24,56,0.12)] sm:right-0 sm:left-auto sm:w-[348px]"
           >
             <div className="space-y-3.5">
               {gradeGroups.map((group) => (
@@ -204,7 +205,7 @@ export function ClassPicker({
                               ? "border-ocean-950 bg-gradient-to-b from-ocean-900 to-ocean-950 text-white shadow-[0_8px_18px_-8px_rgba(10,24,56,0.75)]"
                               : focused
                                 ? "border-sunrise-400 bg-sunrise-50 text-ocean-950"
-                                : "border-ocean-100 bg-ocean-50/45 text-ocean-900 hover:border-sunrise-300 hover:bg-sunrise-50/80",
+                                : "border-ocean-100 bg-ocean-50 text-ocean-900 hover:border-sunrise-300 hover:bg-sunrise-50",
                           )}
                         >
                           {selected && (

@@ -19,7 +19,7 @@ export function AdmissionTimeline() {
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
           className="relative flex gap-7 pb-10 last:pb-0"
         >
           <span className="relative z-10 grid size-11 shrink-0 place-items-center rounded-full border border-sunrise-400 bg-white font-heading text-lg text-ocean-950">

@@ -17,7 +17,7 @@ export function FacilityCards({ items }: { items: typeof F }) {
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.9, delay: (i % 2) * 0.12, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.5, delay: (i % 2) * 0.08, ease: [0.22, 1, 0.36, 1] }}
             className={`group ${i % 2 === 1 ? "md:mt-20" : ""}`}
           >
             <div className="lift relative aspect-[4/3] overflow-hidden rounded-2xl bg-ocean-950">
