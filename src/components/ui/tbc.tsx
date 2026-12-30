@@ -2,7 +2,7 @@ import { showTbc } from "@/data/school";
 import { cn } from "@/lib/utils";
 
 /** Small amber dot that marks details still to be confirmed with the school. */
-export function Tbc({ show = true, className }: { show?: boolean; className?: string }) {
+export function Tbc({ show = false, className }: { show?: boolean; className?: string }) {
   if (!show || !showTbc) return null;
   return (
     <span
