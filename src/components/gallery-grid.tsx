@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Eye, X } from "lucide-react";
 import { gallery, type EventCategory } from "@/data/school";
 import { Photo } from "./ui/photo";
 import { cn } from "@/lib/utils";
@@ -91,12 +91,18 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
                   <Photo name={g.photo} sizes="(max-width:768px) 50vw, (max-width:1024px) 33vw, 25vw" className="size-full transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]" />
                 </motion.div>
                 <span className="absolute inset-0 bg-gradient-to-t from-ocean-950/75 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100" />
+                <span
+                  aria-hidden
+                  className="glass-dark absolute top-3 right-3 grid size-9 scale-90 place-items-center rounded-full border border-white/25 text-white opacity-0 transition-[opacity,transform,border-color,color] duration-300 group-hover:scale-100 group-hover:border-sunrise-300 group-hover:text-sunrise-200 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 [@media(hover:none)]:scale-100 [@media(hover:none)]:opacity-100"
+                >
+                  <Eye className="size-4" />
+                </span>
                 <span className="glass-dark absolute inset-x-2.5 bottom-2.5 flex translate-y-2 items-end justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-white opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
                   <span>
                     <span className="block text-[10px] font-semibold tracking-wider text-sunrise-300 uppercase">{g.category}</span>
                     <span className="block font-heading text-base">{g.title}</span>
                   </span>
-                  <Expand className="size-4 shrink-0" />
+                  <Eye className="size-4 shrink-0 text-sunrise-300" />
                 </span>
               </button>
             </motion.li>

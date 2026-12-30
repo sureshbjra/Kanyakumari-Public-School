@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowRight, ArrowUpRight, Award, Bus, Dumbbell, FlaskConical, Laptop, Library, Palette, School, ShieldCheck,
+  ArrowRight, Award, Bus, Dumbbell, Eye, FlaskConical, Laptop, Library, Palette, School, ShieldCheck,
 } from "lucide-react";
 import { academics, about, events, facilities, notices, school, type FacilityIcon } from "@/data/school";
 import { SectionHeading } from "../ui/section-heading";
@@ -230,12 +230,12 @@ export function FacilitiesPreview() {
                     )}
                     <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ocean-950/90 via-ocean-950/28 to-transparent" />
 
-                    {/* Top corner micro-interaction arrow */}
+                    {/* Top corner eye preview micro-interaction */}
                     <span
                       aria-hidden
-                      className="glass-dark absolute top-4 right-4 z-20 grid size-9 place-items-center rounded-full text-white opacity-80 transition-[transform,opacity,border-color] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-sunrise-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+                      className="glass-dark absolute top-4 right-4 z-20 grid size-9 place-items-center rounded-full text-white opacity-85 transition-[transform,opacity,border-color,color] duration-300 group-hover:scale-110 group-hover:border-sunrise-300 group-hover:text-sunrise-200 group-hover:opacity-100 group-focus-visible:opacity-100"
                     >
-                      <ArrowUpRight className="size-4" />
+                      <Eye className="size-4" />
                     </span>
 
                     {/* Glassmorphic caption overlay — accessible on hover, focus-visible, and touch */}
