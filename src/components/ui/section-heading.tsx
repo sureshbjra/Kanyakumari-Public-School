@@ -23,7 +23,7 @@ export function SectionHeading({
       )}
       <h2
         className={cn(
-          "mt-5 text-[2.1rem] leading-[1.1] font-normal sm:text-[2.6rem] lg:text-[3.1rem]",
+          "mt-4 text-[1.9rem] leading-[1.12] font-normal min-[400px]:text-[2.1rem] sm:mt-5 sm:text-[2.6rem] lg:text-[3.1rem]",
           light ? "text-white" : "text-ocean-950",
         )}
       >

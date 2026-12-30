@@ -14,7 +14,7 @@ export default function NewsPage() {
   return (
     <>
       <PageHero photo="yoga-drill" crumb="News & Events" eyebrow="Stay updated" title="News, notices and events" highlight="events" text="What's coming up at school, and what our students have been busy with." />
-      <section className="bg-white py-24 sm:py-28">
+      <section className="bg-white py-16 sm:py-24 lg:py-28">
         <div className="container-x">
           <NewsList />
         </div>

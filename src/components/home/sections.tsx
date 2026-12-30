@@ -51,7 +51,7 @@ export function ViewAllLink({ href, children, light = false }: { href: string; c
 /* ── About: large photo and text, side by side ───────────────────────────── */
 export function AboutSummary() {
   return (
-    <section id="intro" className="bg-ivory py-24 sm:py-32">
+    <section id="intro" className="bg-ivory py-16 sm:py-24 lg:py-32">
       <div className="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
         <Reveal className="relative lg:col-span-6">
           <div className="overflow-hidden rounded-2xl">
@@ -97,7 +97,7 @@ export function AcademicsPreview() {
   const [tab, setTab] = React.useState(academics.levels[0].id);
   const level = academics.levels.find((l) => l.id === tab)!;
   return (
-    <section className="bg-white py-24 sm:py-32">
+    <section className="bg-white py-16 sm:py-24 lg:py-32">
       <div className="container-x">
         <SectionHeading eyebrow="Academics" title={<>ICSE and ISC, <span className="text-gradient-sun">step by step</span></>} text={academics.intro} />
         <div className="mx-auto mt-14 max-w-5xl">
@@ -216,7 +216,7 @@ export function FacilitiesPreview() {
 export function EventsAndGallery() {
   const list = events.slice(0, 3);
   return (
-    <section className="bg-ivory py-24 sm:py-32">
+    <section className="bg-ivory py-16 sm:py-24 lg:py-32">
       <div className="container-x">
         <SectionHeading
           eyebrow="Life at school"
@@ -264,7 +264,7 @@ export function EventsAndGallery() {
 /* ── Notices ─────────────────────────────────────────────────────────────── */
 export function NoticeBoard() {
   return (
-    <section className="bg-white py-24 sm:py-32">
+    <section className="bg-white py-16 sm:py-24 lg:py-32">
       <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
         <SectionHeading
           center={false}
@@ -292,17 +292,18 @@ export function NoticeBoard() {
 /* ── Admissions call to action: full-bleed photo ─────────────────────────── */
 export function AdmissionCTA() {
   return (
-    <section className="grain surface-royal relative isolate overflow-hidden py-28 text-white sm:py-36">
-      <Photo name="students-waving" alt="" sizes="100vw" className="absolute inset-0 -z-10 size-full opacity-55" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ocean-950/95 via-[#10265e]/80 to-royal-500/30" />
+    <section className="grain surface-royal relative isolate overflow-hidden py-20 text-white sm:py-36">
+      <Photo name="students-waving" alt="" sizes="100vw" className="absolute inset-0 -z-10 size-full opacity-50" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ocean-950 via-ocean-950/85 to-[#10265e]/50" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-ocean-950/40 sm:bg-transparent" />
       <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-sunrise-500 via-sunrise-300 to-sunrise-500" />
       <div className="container-x">
-        <Reveal className="max-w-2xl">
+        <Reveal className="max-w-2xl text-shadow-hero">
           <p className="eyebrow text-sunrise-300">Admissions {school.admissionsYear}</p>
-          <h2 className="mt-5 text-[2.4rem] leading-[1.08] font-normal text-white sm:text-6xl">
-            Come and see the school <span className="text-gradient-sun">for yourself</span>
+          <h2 className="mt-5 text-[2.1rem] leading-[1.1] font-normal text-white min-[400px]:text-[2.4rem] sm:text-6xl">
+            Come and see the school <em className="font-normal italic">for yourself</em>
           </h2>
-          <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-white/75">
+          <p className="mt-6 max-w-lg text-base leading-relaxed text-white/90 sm:text-[17px]">
             Walk the campus, meet our teachers and ask every question you have. Admissions are open from Nursery to Grade 12.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">

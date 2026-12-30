@@ -17,12 +17,12 @@ export default function FacilitiesPage() {
   return (
     <>
       <PageHero photo="computer-lab" crumb="Facilities" eyebrow="Our campus" title="A campus made for curious minds" highlight="curious" text="Classrooms, labs, a library, sports and safe transport, on one caring campus near the sea." />
-      <section className="bg-white py-24 sm:py-32">
+      <section className="bg-white py-16 sm:py-24 lg:py-32">
         <div className="container-x">
           <FacilityCards items={facilities} />
         </div>
       </section>
-      <section className="bg-ivory py-24 sm:py-32">
+      <section className="bg-ivory py-16 sm:py-24 lg:py-32">
         <div className="container-x">
           <SectionHeading eyebrow="Around campus" title="A glimpse of school life" />
           <div className="mt-14">

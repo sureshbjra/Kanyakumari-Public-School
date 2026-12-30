@@ -20,7 +20,7 @@ export default function AdmissionsPage() {
     <>
       <PageHero photo="students-waving" crumb="Admissions" eyebrow={`Admissions open ${school.admissionsYear}`} title="Begin your child's journey with us" highlight="journey" text="Five clear steps, from your first call to your child's first day." />
 
-      <section className="bg-white py-24 sm:py-32">
+      <section className="bg-white py-16 sm:py-24 lg:py-32">
         <div className="container-x">
           <SectionHeading eyebrow="How it works" title={<>Admission in <span className="text-gradient-sun">five steps</span></>} />
           <div className="mt-14">
@@ -29,7 +29,7 @@ export default function AdmissionsPage() {
         </div>
       </section>
 
-      <section className="bg-ivory py-24 sm:py-32">
+      <section className="bg-ivory py-16 sm:py-24 lg:py-32">
         <div className="container-x grid gap-16 lg:grid-cols-2 lg:gap-20">
           <Reveal>
             <p className="eyebrow">Eligibility</p>
@@ -61,7 +61,7 @@ export default function AdmissionsPage() {
         </div>
       </section>
 
-      <section className="bg-white py-24 sm:py-32">
+      <section className="bg-white py-16 sm:py-24 lg:py-32">
         <div className="container-x grid items-start gap-14 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
           <div className="lg:sticky lg:top-28">
             <SectionHeading center={false} eyebrow="Visit or enquire" title={<>Questions? <span className="text-gradient-sun">Talk to us</span></>} text={`The school office is open ${school.officeHours}. Call, or leave your details and we will call you back.`} />

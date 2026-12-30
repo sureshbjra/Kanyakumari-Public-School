@@ -21,7 +21,7 @@ export default function AboutPage() {
       <PageHero photo="classroom" crumb="About" eyebrow="Since 1980" title="Our story, our promise" highlight="promise" text="More than four decades of teaching Kanyakumari's children with care, discipline and joy." />
 
       {/* History: text and milestones */}
-      <section className="bg-white py-24 sm:py-32">
+      <section className="bg-white py-16 sm:py-24 lg:py-32">
         <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <SectionHeading center={false} eyebrow="Our history" title={<>From one promise to <span className="text-gradient-sun">generations</span></>} />
@@ -43,7 +43,7 @@ export default function AboutPage() {
       </section>
 
       {/* Vision and mission: photo and text */}
-      <section className="bg-ivory py-24 sm:py-32">
+      <section className="bg-ivory py-16 sm:py-24 lg:py-32">
         <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal className="overflow-hidden rounded-2xl">
             <Photo name="students-waving" sizes="(max-width:1024px) 100vw, 50vw" className="aspect-[4/5] w-full sm:aspect-[5/4] lg:aspect-[4/5]" />
@@ -69,7 +69,7 @@ export default function AboutPage() {
       </section>
 
       {/* Principal's message */}
-      <section className="bg-white py-24 sm:py-32">
+      <section className="bg-white py-16 sm:py-24 lg:py-32">
         <div className="container-x">
           <Reveal className="mx-auto max-w-3xl text-center">
             <p className="eyebrow justify-center">

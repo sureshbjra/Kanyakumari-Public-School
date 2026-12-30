@@ -18,7 +18,7 @@ export default function AcademicsPage() {
     <>
       <PageHero photo="blackboard" crumb="Academics" eyebrow="CISCE · English medium" title="Learning that lasts a lifetime" highlight="lifetime" text={academics.intro} />
 
-      <section className="bg-white py-24 sm:py-32">
+      <section className="bg-white py-16 sm:py-24 lg:py-32">
         <div className="container-x">
           <SectionHeading eyebrow="School levels" title={<>Five stages, <span className="text-gradient-sun">one journey</span></>} />
           <Stagger className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -44,7 +44,7 @@ export default function AcademicsPage() {
 
       <AcademicsPreview />
 
-      <section className="bg-ivory py-24 sm:py-32">
+      <section className="bg-ivory py-16 sm:py-24 lg:py-32">
         <div className="container-x">
           <SectionHeading eyebrow="Teaching approach" title={<>How we <span className="text-gradient-sun">teach</span></>} />
           <Stagger className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">

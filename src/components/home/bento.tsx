@@ -26,7 +26,7 @@ const span = { lg: "sm:col-span-2 md:row-span-2", md: "md:col-span-2", sm: "" };
 
 export function Bento() {
   return (
-    <section className="bg-white py-24 sm:py-32">
+    <section className="bg-white py-16 sm:py-24 lg:py-32">
       <div className="container-x">
         <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end">
           <SectionHeading

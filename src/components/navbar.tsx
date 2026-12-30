@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Menu, Phone, X } from "lucide-react";
 import { nav, school, telHref } from "@/data/school";
 import { ButtonLink } from "./ui/button";
@@ -18,18 +18,23 @@ export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
-  const [hidden, setHidden] = React.useState(false);
-  const { scrollY } = useScroll();
 
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setScrolled(y > 40);
-    setHidden(y > 500 && y > prev + 4 && !open);
-    if (y < prev - 4) setHidden(false);
-  });
-
+  // The header always stays in view. It only turns solid once the page scrolls.
   React.useEffect(() => {
-    setScrolled(window.scrollY > 40);
+    let ticking = false;
+    const update = () => {
+      setScrolled(window.scrollY > 24);
+      ticking = false;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   React.useEffect(() => setOpen(false), [pathname]);
@@ -50,18 +55,16 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-          hidden ? "-translate-y-full" : "translate-y-0",
+          "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ease-out",
           scrolled
-            ? "nav-solid border-b border-sunrise-400/25 shadow-[0_10px_30px_-12px_rgba(10,24,56,0.6)] backdrop-blur-xl"
+            ? "nav-solid border-b border-sunrise-400/25 shadow-[0_10px_30px_-12px_rgba(10,24,56,0.6)]"
             : "border-b border-white/0 bg-gradient-to-b from-ocean-950/70 to-transparent",
         )}
       >
         <nav
           aria-label="Main"
           className={cn(
-            "container-x flex items-center justify-between gap-6 transition-[height] duration-500",
-            scrolled ? "h-16" : "h-20 sm:h-24",
+            "container-x flex h-16 items-center justify-between gap-4 sm:h-20",
           )}
         >
           <Link href="/" className="flex items-center gap-3" aria-label={`${school.name} home`}>
@@ -126,7 +129,7 @@ export function Navbar() {
             transition={{ duration: 0.35 }}
           >
             <div role="dialog" aria-modal="true" aria-label="Menu" className="grain surface-royal absolute inset-0 flex flex-col overflow-y-auto px-6 pb-8 text-white">
-              <div className="flex h-20 items-center justify-between">
+              <div className="flex h-16 items-center justify-between">
                 <span className="flex items-center gap-3 font-heading text-lg">
                   <Crest className="size-9" /> Kanyakumari Public School
                 </span>

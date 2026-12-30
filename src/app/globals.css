@@ -55,7 +55,14 @@
   body {
     @apply bg-white font-sans text-[15.5px] text-slate-600 antialiased sm:text-base;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    /* room for the sticky contact bar on phones */
+    padding-bottom: calc(3.25rem + env(safe-area-inset-bottom));
   }
+  @media (min-width: 768px) {
+    body { padding-bottom: 0; }
+  }
+  img { max-width: 100%; }
   h1, h2, h3, h4 {
     @apply font-heading text-ocean-950;
     letter-spacing: -0.015em;
@@ -73,11 +80,16 @@
   .container-x {
     @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
   }
+  /* Frosted panels: blur only on larger screens, where it stays smooth */
   .glass {
-    @apply border border-ocean-100 bg-white/85 shadow-[0_1px_2px_rgba(11,21,40,0.04),0_12px_32px_-16px_rgba(11,21,40,0.18)] backdrop-blur-xl;
+    @apply border border-ocean-100 bg-white/95 shadow-[0_1px_2px_rgba(11,21,40,0.04),0_12px_32px_-16px_rgba(11,21,40,0.18)] md:bg-white/85 md:backdrop-blur-xl;
   }
   .glass-dark {
-    @apply border border-white/10 bg-ocean-950/40 backdrop-blur-xl;
+    @apply border border-white/10 bg-ocean-950/70 md:bg-ocean-950/40 md:backdrop-blur-xl;
+  }
+  /* Soft shadow so white text stays clear over photos */
+  .text-shadow-hero {
+    text-shadow: 0 1px 2px rgba(5, 12, 30, 0.45), 0 4px 24px rgba(5, 12, 30, 0.45);
   }
   /* Small gold label above a heading */
   .eyebrow {
@@ -90,7 +102,7 @@
   /* Highlighted word in a heading: gold gradient italic serif */
   .text-gradient-sun {
     @apply font-normal italic;
-    background-image: linear-gradient(100deg, #a86f06 0%, #d9a12b 45%, #b67b0a 100%);
+    background-image: linear-gradient(100deg, #8a5a00 0%, #b07a0e 50%, #8f5e03 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -141,6 +153,21 @@
     @apply border-ocean-100;
   }
 }
+
+/* Light, CSS-only entrance motion (transform and opacity only) */
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-zoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.rise { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rise-1 { animation-delay: 0.08s; }
+.rise-2 { animation-delay: 0.18s; }
+.rise-3 { animation-delay: 0.28s; }
+.hero-zoom { animation: hero-zoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform; }
 
 @keyframes marquee {
   from { transform: translateX(0); }

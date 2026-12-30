@@ -7,13 +7,13 @@ import { Tbc } from "./ui/tbc";
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="grain surface-royal relative overflow-hidden pb-24 text-white/70 md:pb-10">
+    <footer className="grain surface-royal relative overflow-hidden pb-10 text-white/75">
       <div className="container-x relative pt-20 sm:pt-24">
         <div className="flex flex-col gap-10 border-b border-white/10 pb-14 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
             <p className="eyebrow text-sunrise-300">Admissions {school.admissionsYear}</p>
-            <p className="mt-5 font-heading text-[2rem] leading-tight text-white sm:text-[2.75rem]">
-              The best way to know a school is to <span className="text-sunrise-300 italic">visit it.</span>
+            <p className="mt-5 font-heading text-[1.85rem] leading-tight text-white min-[400px]:text-[2rem] sm:text-[2.75rem]">
+              The best way to know a school is to <em className="font-normal italic">visit it.</em>
             </p>
           </div>
           <Link
