@@ -91,6 +91,9 @@
   .text-shadow-hero {
     text-shadow: 0 1px 2px rgba(5, 12, 30, 0.45), 0 4px 24px rgba(5, 12, 30, 0.45);
   }
+  .text-shadow-hero :is(a, button)[class*="rounded-full"] {
+    text-shadow: none;
+  }
   /* Small gold label above a heading */
   .eyebrow {
     @apply inline-flex items-center gap-3 font-sans text-[11px] font-semibold tracking-[0.22em] text-sunrise-600 uppercase;

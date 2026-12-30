@@ -29,7 +29,7 @@ export function Hero() {
 
       <div className="container-x relative flex flex-1 flex-col justify-end pt-28 pb-24 text-shadow-hero sm:pt-36 sm:pb-14">
         <p className="eyebrow rise text-sunrise-300">
-          Kanyakumari Public School · Admissions {school.admissionsYear}
+          <span className="hidden sm:inline">Kanyakumari Public School · </span>Admissions {school.admissionsYear}
         </p>
 
         <h1 className="rise rise-1 mt-5 max-w-4xl text-[2.6rem] leading-[1.05] font-normal tracking-[-0.02em] text-white min-[400px]:text-[3rem] sm:mt-6 sm:text-7xl lg:text-[6.25rem]">
