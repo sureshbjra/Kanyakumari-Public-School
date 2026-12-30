@@ -16,16 +16,16 @@ export default function OgImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: 80,
-          background: "linear-gradient(135deg, #0a1c3d 0%, #13459b 60%, #f9841a 140%)",
+          background: "linear-gradient(160deg, #0b1528 0%, #13203a 70%, #26395c 100%)",
           color: "white",
           fontFamily: "sans-serif",
           position: "relative",
         }}
       >
-        <div style={{ position: "absolute", right: 90, top: 90, width: 220, height: 220, borderRadius: 220, background: "linear-gradient(#ffe08a, #ff8a2a)", display: "flex" }} />
-        <div style={{ fontSize: 30, color: "#ffc268", letterSpacing: 4 }}>ICSE · ISC · NURSERY TO GRADE 12</div>
+        <div style={{ position: "absolute", right: 90, top: 90, width: 220, height: 220, borderRadius: 220, background: "linear-gradient(#e6c886, #b98d3e)", display: "flex" }} />
+        <div style={{ fontSize: 30, color: "#dcbf83", letterSpacing: 4 }}>ICSE · ISC · NURSERY TO GRADE 12</div>
         <div style={{ fontSize: 84, fontWeight: 800, marginTop: 20, lineHeight: 1.05 }}>Kanyakumari Public School</div>
-        <div style={{ fontSize: 40, marginTop: 24, color: "#d9eaff" }}>Rooted in Excellence Since 1980</div>
+        <div style={{ fontSize: 40, marginTop: 24, color: "#c8d2e3" }}>Rooted in Excellence Since 1980</div>
         <div style={{ fontSize: 28, marginTop: 40, display: "flex", background: "rgba(255,255,255,0.15)", padding: "14px 28px", borderRadius: 999, alignSelf: "flex-start" }}>
           Admissions open 2027–28 · Kottaram East, Kanyakumari
         </div>

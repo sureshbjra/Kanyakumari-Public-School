@@ -18,11 +18,20 @@ export function SectionHeading({
 }) {
   return (
     <Reveal className={cn("max-w-2xl", center && "mx-auto text-center", className)}>
-      {eyebrow && <span className={cn("eyebrow", light && "bg-white/15 text-sunrise-200")}>{eyebrow}</span>}
-      <h2 className={cn("mt-4 text-3xl font-bold sm:text-4xl lg:text-[2.75rem] lg:leading-tight", light && "text-white")}>
+      {eyebrow && (
+        <p className={cn("eyebrow", center && "justify-center", light ? "text-sunrise-300" : "text-sunrise-600")}>{eyebrow}</p>
+      )}
+      <h2
+        className={cn(
+          "mt-5 text-[2.1rem] leading-[1.1] font-normal sm:text-[2.6rem] lg:text-[3.1rem]",
+          light ? "text-white" : "text-ocean-950",
+        )}
+      >
         {title}
       </h2>
-      {text && <p className={cn("mt-4 text-base leading-relaxed sm:text-lg", light ? "text-ocean-100" : "text-slate-600")}>{text}</p>}
+      {text && (
+        <p className={cn("mt-5 text-base leading-relaxed sm:text-[17px]", light ? "text-white/70" : "text-slate-600")}>{text}</p>
+      )}
     </Reveal>
   );
 }

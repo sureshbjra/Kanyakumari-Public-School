@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { canon } from "@/lib/utils";
-import { Compass, Eye, Quote, Target, Users } from "lucide-react";
 import { about, school } from "@/data/school";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 import { Tbc } from "@/components/ui/tbc";
+import { Photo } from "@/components/ui/photo";
 import { AdmissionCTA } from "@/components/home/sections";
 import { Journey } from "@/components/home/journey";
 
@@ -18,23 +18,23 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageHero photo="classroom" crumb="About" eyebrow="Since 1980" title="Our story, our promise" highlight="promise" text="Over four decades of educating Kanyakumari's children with care, discipline and joy." />
+      <PageHero photo="classroom" crumb="About" eyebrow="Since 1980" title="Our story, our promise" highlight="promise" text="More than four decades of teaching Kanyakumari's children with care, discipline and joy." />
 
-      <section className="py-24">
-        <div className="container-x grid gap-12 lg:grid-cols-[1.2fr_1fr]">
-          <div>
+      {/* History: text and milestones */}
+      <section className="bg-white py-24 sm:py-32">
+        <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
             <SectionHeading center={false} eyebrow="Our history" title={<>From one promise to <span className="text-gradient-sun">generations</span></>} />
-            <Reveal delay={0.1} className="mt-6 space-y-5 text-lg leading-relaxed text-slate-600">
+            <Reveal delay={0.1} className="mt-8 space-y-5 text-[17px] leading-relaxed text-slate-600">
               {about.story.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
             </Reveal>
           </div>
-          <Reveal delay={0.15}>
-            <ol className="relative space-y-6 border-l-2 border-dashed border-sunrise-300 pl-8">
+          <Reveal delay={0.15} className="lg:col-span-5 lg:pt-24">
+            <ol className="border-t border-ocean-100">
               {about.milestones.map((m) => (
-                <li key={m.year} className="relative">
-                  <span className="absolute top-1 -left-[2.65rem] grid size-6 place-items-center rounded-full bg-sunrise-500 ring-4 ring-sunrise-100" />
-                  <p className="font-heading text-2xl font-extrabold text-ocean-900">{m.year}</p>
-                  <p className="text-slate-600">{m.text}</p>
+                <li key={m.year} className="grid grid-cols-[6rem_1fr] gap-4 border-b border-ocean-100 py-6">
+                  <p className="font-heading text-2xl text-ocean-950">{m.year}</p>
+                  <p className="pt-1 leading-relaxed text-slate-600">{m.text}</p>
                 </li>
               ))}
             </ol>
@@ -42,61 +42,60 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-gradient-to-b from-ocean-50/80 to-white py-24">
-        <div className="container-x grid gap-6 md:grid-cols-2">
-          <Reveal className="rounded-[2rem] bg-gradient-to-br from-ocean-900 to-ocean-700 p-8 text-white sm:p-10">
-            <Eye className="size-10 text-sunrise-300" />
-            <h2 className="mt-4 text-3xl font-bold text-white">Our vision</h2>
-            <p className="mt-3 text-lg leading-relaxed text-ocean-100">{about.vision}</p>
+      {/* Vision and mission: photo and text */}
+      <section className="bg-ivory py-24 sm:py-32">
+        <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+          <Reveal className="overflow-hidden rounded-2xl">
+            <Photo name="students-waving" sizes="(max-width:1024px) 100vw, 50vw" className="aspect-[4/5] w-full sm:aspect-[5/4] lg:aspect-[4/5]" />
           </Reveal>
-          <Reveal delay={0.1} className="glass rounded-[2rem] p-8 sm:p-10">
-            <Target className="size-10 text-sunrise-500" />
-            <h2 className="mt-4 text-3xl font-bold">Our mission</h2>
-            <ul className="mt-4 space-y-3">
-              {about.mission.map((m) => (
-                <li key={m} className="flex gap-3 text-slate-700">
-                  <Compass className="mt-0.5 size-5 shrink-0 text-ocean-500" /> {m}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          <div>
+            <Reveal>
+              <p className="eyebrow">Our vision</p>
+              <p className="mt-5 font-heading text-[1.9rem] leading-snug text-ocean-950 sm:text-[2.3rem]">{about.vision}</p>
+            </Reveal>
+            <Reveal delay={0.1} className="mt-14">
+              <p className="eyebrow">Our mission</p>
+              <ul className="mt-6 border-t border-ocean-200/70">
+                {about.mission.map((m, i) => (
+                  <li key={m} className="flex gap-5 border-b border-ocean-200/70 py-4 text-[16px] text-slate-700">
+                    <span className="font-heading text-sunrise-600">{String(i + 1).padStart(2, "0")}</span>
+                    {m}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      <section className="py-24">
+      {/* Principal's message */}
+      <section className="bg-white py-24 sm:py-32">
         <div className="container-x">
-          <Reveal className="glass relative mx-auto max-w-4xl overflow-hidden rounded-[2.25rem] p-8 sm:p-12">
-            <div className="blob -top-16 -right-16 size-64 bg-sunrise-200" />
-            <Quote className="relative size-12 text-sunrise-400" />
-            <h2 className="relative mt-4 text-3xl font-bold">
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <p className="eyebrow justify-center">
               Principal&apos;s message
               <Tbc show={about.principalMessage.tbc} />
-            </h2>
-            <div className="relative mt-5 space-y-4 text-lg leading-relaxed text-slate-700">
+            </p>
+            <span aria-hidden className="mt-8 block font-heading text-7xl leading-none text-sunrise-400">&ldquo;</span>
+            <div className="mt-2 space-y-5 font-heading text-[1.35rem] leading-relaxed text-ocean-950 sm:text-[1.6rem]">
               {about.principalMessage.text.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
             </div>
-            <div className="relative mt-8 flex items-center gap-4">
-              <span className="grid size-14 place-items-center rounded-full bg-gradient-to-br from-ocean-700 to-ocean-500 font-heading text-lg font-bold text-white">
-                {school.principal.value.replace(/^(Mrs?|Ms|Dr)\.?\s*/, "").split(" ").map((s) => s[0]).join("")}
-              </span>
-              <div>
-                <p className="font-heading font-bold text-ocean-950">
-                  {school.principal.value}
-                  <Tbc show={school.principal.tbc} />
-                </p>
-                <p className="text-sm text-slate-500">Principal, {school.name}</p>
-              </div>
+            <div className="mt-10">
+              <p className="font-medium text-ocean-950">
+                {school.principal.value}
+                <Tbc show={school.principal.tbc} />
+              </p>
+              <p className="mt-1 text-sm text-slate-500">Principal, {school.name}</p>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="pb-16">
+      <section className="border-t border-ocean-100 bg-white py-20">
         <div className="container-x">
           <SectionHeading eyebrow="Management" title="Guided by a caring management" />
-          <Stagger className="mx-auto mt-10 max-w-3xl">
-            <StaggerItem className="flex items-start gap-4 rounded-3xl bg-white p-6 ring-1 ring-ocean-100">
-              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-ocean-50 text-ocean-700"><Users className="size-6" /></span>
+          <Stagger className="mx-auto mt-8 max-w-2xl text-center">
+            <StaggerItem>
               <p className="text-slate-600">
                 {about.management.value} will appear here.
                 <Tbc show={about.management.tbc} />

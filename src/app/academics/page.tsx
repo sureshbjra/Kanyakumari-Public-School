@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { canon } from "@/lib/utils";
-import { CheckCircle2, Lightbulb } from "lucide-react";
 import { academics } from "@/data/school";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -19,21 +18,21 @@ export default function AcademicsPage() {
     <>
       <PageHero photo="blackboard" crumb="Academics" eyebrow="CISCE · English medium" title="Learning that lasts a lifetime" highlight="lifetime" text={academics.intro} />
 
-      <section className="py-24">
+      <section className="bg-white py-24 sm:py-32">
         <div className="container-x">
           <SectionHeading eyebrow="School levels" title={<>Five stages, <span className="text-gradient-sun">one journey</span></>} />
-          <Stagger className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-ocean-100 bg-ocean-100 md:grid-cols-2 lg:grid-cols-3">
             {academics.levels.map((l, i) => (
-              <StaggerItem key={l.id} className={`rounded-[1.75rem] p-7 ring-1 transition hover:-translate-y-1 hover:shadow-xl ${i === 3 || i === 4 ? "bg-gradient-to-br from-ocean-900 to-ocean-700 text-white ring-ocean-700" : "bg-white ring-ocean-100"}`}>
-                <p className={`text-xs font-bold tracking-widest uppercase ${i >= 3 ? "text-sunrise-300" : "text-sunrise-600"}`}>{l.grades}</p>
-                <h3 className={`mt-1 text-2xl font-bold ${i >= 3 ? "text-white" : ""}`}>
+              <StaggerItem key={l.id} className={`group p-8 transition-colors duration-500 sm:p-10 ${i === 4 ? "grain relative bg-ocean-950 text-white" : "bg-white hover:bg-ivory"}`}>
+                <p className={`text-[11px] font-semibold tracking-[0.2em] uppercase ${i === 4 ? "text-sunrise-300" : "text-sunrise-600"}`}>{l.grades}</p>
+                <h3 className={`mt-3 text-[1.6rem] font-normal ${i === 4 ? "text-white" : ""}`}>
                   {l.label}
                   <Tbc show={"tbc" in l && !!l.tbc} />
                 </h3>
-                <ul className="mt-4 space-y-2.5">
+                <ul className="mt-6 space-y-3">
                   {l.points.map((p) => (
-                    <li key={p} className={`flex gap-2.5 text-sm ${i >= 3 ? "text-ocean-100" : "text-slate-600"}`}>
-                      <CheckCircle2 className={`mt-0.5 size-4 shrink-0 ${i >= 3 ? "text-sunrise-300" : "text-ocean-500"}`} /> {p}
+                    <li key={p} className={`flex gap-3 text-[15px] leading-relaxed ${i === 4 ? "text-white/75" : "text-slate-600"}`}>
+                      <span className={`mt-2.5 h-px w-3 shrink-0 ${i === 4 ? "bg-sunrise-300" : "bg-sunrise-500"}`} /> {p}
                     </li>
                   ))}
                 </ul>
@@ -45,15 +44,15 @@ export default function AcademicsPage() {
 
       <AcademicsPreview />
 
-      <section className="py-24">
+      <section className="bg-ivory py-24 sm:py-32">
         <div className="container-x">
           <SectionHeading eyebrow="Teaching approach" title={<>How we <span className="text-gradient-sun">teach</span></>} />
-          <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {academics.approach.map((a) => (
-              <StaggerItem key={a.title} className="glass rounded-3xl p-6">
-                <Lightbulb className="size-8 text-sunrise-500" />
-                <h3 className="mt-3 text-lg font-bold">{a.title}</h3>
-                <p className="mt-1.5 text-sm text-slate-600">{a.text}</p>
+          <Stagger className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+            {academics.approach.map((a, i) => (
+              <StaggerItem key={a.title} className="border-t border-sunrise-400 pt-6">
+                <p className="font-heading text-sm text-sunrise-600">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-3 text-[1.35rem] font-normal">{a.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{a.text}</p>
               </StaggerItem>
             ))}
           </Stagger>

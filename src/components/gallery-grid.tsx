@@ -45,7 +45,7 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
     <div>
       {showFilters && (
         <LayoutGroup id="gallery-filter">
-          <div role="tablist" aria-label="Filter gallery" className="mx-auto flex w-fit flex-wrap justify-center gap-1 rounded-full bg-ocean-50 p-1.5 ring-1 ring-ocean-100">
+          <div role="tablist" aria-label="Filter gallery" className="mx-auto flex w-fit flex-wrap justify-center gap-x-8 gap-y-2 border-b border-ocean-100">
             {filters.map((f) => (
               <button
                 key={f}
@@ -53,15 +53,15 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
                 aria-selected={filter === f}
                 onClick={() => setFilter(f)}
                 className={cn(
-                  "relative rounded-full px-4 py-2 text-sm font-semibold transition-colors",
-                  filter === f ? "text-white" : "text-ocean-800 hover:text-ocean-950",
+                  "relative pb-3.5 text-[15px] font-medium transition-colors duration-300",
+                  filter === f ? "text-ocean-950" : "text-slate-500 hover:text-ocean-900",
                 )}
               >
                 {filter === f && (
                   <motion.span
                     layoutId="gallery-pill"
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-ocean-700 to-ocean-500 shadow"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute inset-x-0 -bottom-px h-0.5 bg-sunrise-500"
+                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   />
                 )}
                 <span className="relative">{f}</span>
@@ -77,26 +77,26 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
             <motion.li
               layout
               key={g.id}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1, transition: { delay: i * 0.04 } }}
-              exit={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0, transition: { delay: i * 0.04, duration: 0.7, ease: [0.22, 1, 0.36, 1] } }}
+              exit={{ opacity: 0 }}
               className="mb-3 break-inside-avoid sm:mb-4"
             >
               <button
                 onClick={() => setActive(g.id)}
-                className="group relative block w-full overflow-hidden rounded-2xl ring-1 ring-ocean-100 focus-visible:outline-sunrise-500"
+                className="group relative block w-full overflow-hidden rounded-xl focus-visible:outline-sunrise-500"
                 aria-label={`Open ${g.title}`}
               >
                 <motion.div layoutId={`g-${g.id}`} className={cn("relative w-full", g.tall ? "aspect-[3/4]" : "aspect-square")}>
-                  <Photo name={g.photo} sizes="(max-width:768px) 50vw, (max-width:1024px) 33vw, 25vw" className="size-full transition-transform duration-700 group-hover:scale-110" />
+                  <Photo name={g.photo} sizes="(max-width:768px) 50vw, (max-width:1024px) 33vw, 25vw" className="size-full transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]" />
                 </motion.div>
-                <span className="absolute inset-0 bg-gradient-to-t from-ocean-950/80 via-transparent to-transparent opacity-70 transition-opacity group-hover:opacity-100" />
-                <span className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2 text-left text-white">
+                <span className="absolute inset-0 bg-gradient-to-t from-ocean-950/75 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <span className="absolute inset-x-4 bottom-4 flex translate-y-2 items-end justify-between gap-2 text-left text-white opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
                   <span>
                     <span className="block text-[10px] font-semibold tracking-wider text-sunrise-300 uppercase">{g.category}</span>
-                    <span className="block text-sm font-semibold">{g.title}</span>
+                    <span className="block font-heading text-base">{g.title}</span>
                   </span>
-                  <Expand className="size-4 shrink-0 translate-y-2 opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100" />
+                  <Expand className="size-4 shrink-0" />
                 </span>
               </button>
             </motion.li>
@@ -118,7 +118,7 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
           >
             <motion.div
               layoutId={`g-${current.id}`}
-              className="relative w-full max-w-4xl overflow-hidden rounded-3xl bg-ocean-950 shadow-2xl"
+              className="relative w-full max-w-4xl overflow-hidden rounded-xl bg-ocean-950 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
               drag="x"
               dragConstraints={{ left: 0, right: 0 }}
@@ -130,7 +130,7 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
               <Photo name={current.photo} sizes="90vw" className="max-h-[80vh] w-full object-contain" />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5 text-white">
                 <p className="text-xs font-semibold tracking-wider text-sunrise-300 uppercase">{current.category}</p>
-                <p className="font-heading text-xl font-bold">{current.title}</p>
+                <p className="font-heading text-xl">{current.title}</p>
                 <p className="mt-1 text-xs text-white/70">Representative photo</p>
               </div>
             </motion.div>

@@ -1,9 +1,8 @@
 import { Hero } from "@/components/home/hero";
 import { Bento } from "@/components/home/bento";
 import { Journey } from "@/components/home/journey";
-import { Counters } from "@/components/home/counters";
 import {
-  AboutSummary, AcademicsPreview, AdmissionCTA, EventsAndGallery, FacilitiesPreview, NoticeBoard, Testimonials,
+  AboutSummary, AcademicsPreview, AdmissionCTA, EventsAndGallery, FacilitiesPreview, NoticeBoard,
 } from "@/components/home/sections";
 import { ContactBlock } from "@/components/contact-block";
 
@@ -14,11 +13,9 @@ export default function Home() {
       <AboutSummary />
       <Bento />
       <AcademicsPreview />
-      <Journey />
       <FacilitiesPreview />
-      <Counters />
+      <Journey />
       <EventsAndGallery />
-      <Testimonials />
       <NoticeBoard />
       <AdmissionCTA />
       <ContactBlock />

@@ -9,7 +9,7 @@ export function Tbc({ show = false, className }: { show?: boolean; className?: s
       title="To confirm with the school"
       aria-label="To confirm with the school"
       className={cn(
-        "ml-1 inline-block size-2 shrink-0 translate-y-[-0.35em] rounded-full bg-amber-400 ring-2 ring-amber-200",
+        "ml-1 inline-block size-2 shrink-0 translate-y-[-0.35em] rounded-full bg-sunrise-400 ring-2 ring-sunrise-100",
         className,
       )}
     />

@@ -1,12 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ChevronRight } from "lucide-react";
-import { Waves } from "./waves";
 import { Photo } from "./ui/photo";
 import type { PhotoKey } from "@/data/photos";
 
+const ease = [0.22, 1, 0.36, 1] as const;
+
+/**
+ * Banner for inner pages. Same navy treatment as the home hero, so the
+ * transparent header reads the same on every page.
+ */
 export function PageHero({
   eyebrow,
   title,
@@ -22,70 +27,74 @@ export function PageHero({
   crumb: string;
   photo?: PhotoKey;
 }) {
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const photoY = useTransform(scrollY, [0, 600], [0, 120]);
   const words = title.split(" ");
+
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-ocean-950 via-ocean-900 to-ocean-700 pt-36 pb-28 text-white sm:pt-40">
+    <section className="grain relative isolate overflow-hidden bg-ocean-950 pt-40 pb-20 text-white sm:pt-48 sm:pb-28">
       {photo && (
-        <motion.div
-          aria-hidden
-          initial={{ opacity: 0, scale: 1.1 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0"
-        >
-          <Photo name={photo} alt="" priority sizes="100vw" className="size-full opacity-35" />
-          <div className="absolute inset-0 bg-gradient-to-r from-ocean-950 via-ocean-950/80 to-ocean-900/40" />
+        <motion.div aria-hidden style={reduce ? undefined : { y: photoY }} className="absolute inset-0 -z-10">
+          <motion.div
+            className="size-full"
+            initial={reduce ? false : { scale: 1.08, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 2.2, ease }}
+          >
+            <Photo name={photo} alt="" priority sizes="100vw" className="size-full opacity-45" />
+          </motion.div>
         </motion.div>
       )}
-      <div className="blob -top-10 left-1/4 size-80 bg-sunrise-500/30" />
-      <div className="blob right-0 bottom-0 size-96 bg-ocean-400/30" />
-      <motion.div
-        aria-hidden
-        className="absolute top-24 right-[8%] size-28 rounded-full bg-gradient-to-b from-gold-400 to-sunrise-600 opacity-80 blur-[2px] sm:size-40"
-        animate={{ y: [0, -12, 0] }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-      />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ocean-950 via-ocean-950/80 to-ocean-950/30" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-ocean-950/80 to-transparent" />
+
       <div className="container-x relative">
         <motion.nav
           aria-label="Breadcrumb"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="flex items-center gap-1 text-sm text-ocean-200"
+          transition={{ duration: 0.8, ease }}
+          className="flex items-center gap-1.5 text-xs tracking-[0.18em] text-white/60 uppercase"
         >
-          <Link href="/" className="hover:text-white">Home</Link>
-          <ChevronRight className="size-4" />
+          <Link href="/" className="transition-colors hover:text-white">Home</Link>
+          <ChevronRight className="size-3.5" />
           <span className="text-sunrise-300">{crumb}</span>
         </motion.nav>
-        <motion.span
+        <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="eyebrow mt-6 bg-white/15 text-sunrise-200"
+          transition={{ delay: 0.1, duration: 0.9, ease }}
+          className="eyebrow mt-10 text-sunrise-300"
         >
           {eyebrow}
-        </motion.span>
-        <h1 className="mt-4 max-w-3xl text-4xl font-bold text-white sm:text-5xl lg:text-6xl">
+        </motion.p>
+        <h1 className="mt-5 max-w-3xl text-[2.6rem] leading-[1.08] font-normal text-white sm:text-6xl lg:text-[4.25rem]" aria-label={title}>
           {words.map((w, i) => (
-            <motion.span
-              key={i}
-              className="mr-[0.25em] inline-block"
-              initial={{ opacity: 0, y: 30, rotateX: -60 }}
-              animate={{ opacity: 1, y: 0, rotateX: 0 }}
-              transition={{ delay: 0.1 + i * 0.07, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {w === highlight ? <span className="text-gradient-sun">{w}</span> : w}
-            </motion.span>
+            <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+              <motion.span
+                className={`mr-[0.22em] inline-block ${w === highlight ? "text-sunrise-300 italic" : ""}`}
+                initial={reduce ? false : { y: "105%" }}
+                animate={{ y: 0 }}
+                transition={{ delay: 0.15 + i * 0.06, duration: 1, ease }}
+              >
+                {w}
+              </motion.span>
+            </span>
           ))}
         </h1>
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35 + words.length * 0.05 }}
-          className="mt-5 max-w-2xl text-lg text-ocean-100"
+          transition={{ delay: 0.45 + words.length * 0.04, duration: 0.9, ease }}
+          className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg"
         >
           {text}
         </motion.p>
       </div>
-      <Waves className="absolute inset-x-0 -bottom-px h-14 w-full text-white" />
+      <div aria-hidden className="container-x relative mt-14 sm:mt-20">
+        <div className="h-px bg-gradient-to-r from-sunrise-400/70 via-white/15 to-transparent" />
+      </div>
     </section>
   );
 }

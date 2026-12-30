@@ -20,19 +20,19 @@ export function Crest({ className }: { className?: string }) {
     <svg viewBox="0 0 48 48" className={className} aria-hidden>
       <defs>
         <linearGradient id="crest-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffc268" />
-          <stop offset="1" stopColor="#f9841a" />
+          <stop offset="0" stopColor="#e6c886" />
+          <stop offset="1" stopColor="#b98d3e" />
         </linearGradient>
         <linearGradient id="crest-sea" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#2672e0" />
-          <stop offset="1" stopColor="#0f2c5c" />
+          <stop offset="0" stopColor="#26395c" />
+          <stop offset="1" stopColor="#0b1528" />
         </linearGradient>
       </defs>
-      <path d="M24 3 42 9v14c0 11-8 19-18 22C14 42 6 34 6 23V9l18-6Z" fill="url(#crest-sea)" />
+      <path d="M24 3 42 9v14c0 11-8 19-18 22C14 42 6 34 6 23V9l18-6Z" fill="url(#crest-sea)" stroke="#cda55a" strokeWidth="1.2" />
       <circle cx="24" cy="24" r="8" fill="url(#crest-sky)" />
       <path d="M10 27c3-2 5-2 7 0s4 2 7 0 5-2 7 0 4 2 7 0" stroke="#fff" strokeWidth="2" fill="none" strokeLinecap="round" />
-      <path d="M11 32c3-2 5-2 7 0s4 2 6 0 4-2 6 0 4 2 7 0" stroke="#b6d6ff" strokeWidth="2" fill="none" strokeLinecap="round" />
-      <path d="M14 37c3-1.6 5-1.6 6.5 0s3.5 1.6 5 0 3.5-1.6 5 0 3 1.6 4 0" stroke="#84b9fb" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <path d="M11 32c3-2 5-2 7 0s4 2 6 0 4-2 6 0 4 2 7 0" stroke="#c8d2e3" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <path d="M14 37c3-1.6 5-1.6 6.5 0s3.5 1.6 5 0 3.5-1.6 5 0 3 1.6 4 0" stroke="#9daec9" strokeWidth="2" fill="none" strokeLinecap="round" />
       <path d="M17 13.5c2.5-1 5-1 7 .5 2-1.5 4.5-1.5 7-.5v4c-2.5-1-5-1-7 .5-2-1.5-4.5-1.5-7-.5v-4Z" fill="#fff" />
     </svg>
   );

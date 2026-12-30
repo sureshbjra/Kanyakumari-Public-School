@@ -4,17 +4,18 @@ import * as React from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowRight, Bell, BookOpen, Bus, CalendarDays, Dumbbell, FlaskConical, HeartHandshake, Laptop, Library, MessageSquareQuote, Palette, School, ShieldCheck,
+  ArrowRight, Bus, Dumbbell, FlaskConical, Laptop, Library, Palette, School, ShieldCheck,
 } from "lucide-react";
-import { academics, about, events, facilities, notices, school, testimonials, type FacilityIcon } from "@/data/school";
+import { academics, about, events, facilities, notices, school, type FacilityIcon } from "@/data/school";
 import { SectionHeading } from "../ui/section-heading";
 import { Reveal, Stagger, StaggerItem } from "../ui/reveal";
 import { ButtonLink } from "../ui/button";
 import { Tbc } from "../ui/tbc";
 import { GalleryGrid } from "../gallery-grid";
 import { Photo } from "../ui/photo";
-import { Waves } from "../waves";
 import { cn } from "@/lib/utils";
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export const facilityIcons: Record<FacilityIcon, React.ElementType> = {
   class: School,
@@ -27,65 +28,63 @@ export const facilityIcons: Record<FacilityIcon, React.ElementType> = {
   arts: Palette,
 };
 
+/** Text link with a gold underline that draws on hover. */
+export function ViewAllLink({ href, children, light = false }: { href: string; children: React.ReactNode; light?: boolean }) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "group inline-flex items-center gap-2 text-[15px] font-medium transition-colors",
+        light ? "text-white" : "text-ocean-950",
+      )}
+    >
+      <span className="relative">
+        {children}
+        <span className="absolute inset-x-0 -bottom-1 h-px bg-current opacity-25" />
+        <span className="absolute inset-x-0 -bottom-1 h-px origin-left scale-x-0 bg-sunrise-500 transition-transform duration-500 group-hover:scale-x-100" />
+      </span>
+      <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+    </Link>
+  );
+}
+
+/* ── About: large photo and text, side by side ───────────────────────────── */
 export function AboutSummary() {
   return (
-    <section className="py-24">
-      <div className="container-x grid items-center gap-12 lg:grid-cols-2">
-        <Reveal className="relative">
-          <motion.div
-            whileHover={{ scale: 1.015 }}
-            transition={{ type: "spring", stiffness: 200, damping: 20 }}
-            className="relative overflow-hidden rounded-[2rem] shadow-[0_30px_60px_-30px_rgba(10,28,61,0.6)]"
-          >
-            <Photo name="classroom" sizes="(max-width:1024px) 100vw, 50vw" className="aspect-[16/10] w-full" />
-            <div className="absolute inset-0 bg-gradient-to-t from-ocean-950/40 to-transparent" />
-          </motion.div>
-          <div className="relative mx-4 -mt-20 overflow-hidden rounded-[2rem] bg-gradient-to-br from-ocean-800/95 to-ocean-600/95 p-8 text-white shadow-xl backdrop-blur sm:mx-8 sm:p-10">
-            <div className="blob -top-10 -right-10 size-56 bg-sunrise-400/40" />
-            <p className="relative font-heading text-6xl font-extrabold text-sunrise-300 sm:text-7xl">1980</p>
-            <p className="relative mt-2 text-lg text-ocean-100">The year our first classroom opened its doors in Kanyakumari.</p>
-            <ul className="relative mt-8 space-y-3">
-              {about.milestones.map((m, i) => (
-                <motion.li
-                  key={m.year}
-                  initial={{ opacity: 0, x: -16 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.15 + i * 0.1 }}
-                  className="flex items-center gap-3"
-                >
-                  <span className="grid h-8 min-w-16 place-items-center rounded-full bg-white/15 px-3 text-xs font-bold">{m.year}</span>
-                  <span className="text-sm text-ocean-50">{m.text}</span>
-                </motion.li>
-              ))}
-            </ul>
+    <section id="intro" className="bg-ivory py-24 sm:py-32">
+      <div className="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+        <Reveal className="relative lg:col-span-6">
+          <div className="overflow-hidden rounded-2xl">
+            <Photo name="classroom" sizes="(max-width:1024px) 100vw, 50vw" className="aspect-[4/5] w-full sm:aspect-[5/4] lg:aspect-[4/5]" />
           </div>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8, rotate: -6 }}
-            whileInView={{ opacity: 1, scale: 1, rotate: -4 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4, type: "spring" }}
-            className="glass absolute -right-2 -bottom-6 rounded-2xl px-5 py-3 sm:-right-6"
-          >
-            <p className="font-heading text-sm font-bold text-ocean-950">Lovingly called</p>
-            <p className="text-gradient-sun font-heading text-2xl font-extrabold">&ldquo;{school.alias}&rdquo;</p>
-          </motion.div>
+          <div className="absolute -right-3 -bottom-10 hidden w-[42%] overflow-hidden rounded-xl border-[6px] border-ivory shadow-[0_24px_48px_-24px_rgba(11,21,40,0.45)] sm:block lg:-right-10">
+            <Photo name="writing-practice" sizes="20vw" className="aspect-[4/5] w-full" />
+          </div>
         </Reveal>
-        <div>
+
+        <div className="lg:col-span-6">
           <SectionHeading
             center={false}
-            eyebrow="About us"
+            eyebrow="About the school"
             title={<>A school that has grown <span className="text-gradient-sun">with Kanyakumari</span></>}
           />
-          <Reveal delay={0.1} className="mt-5 space-y-4 text-lg leading-relaxed text-slate-600">
+          <Reveal delay={0.1} className="mt-6 space-y-4 text-[17px] leading-relaxed text-slate-600">
             {about.story.slice(0, 2).map((p) => (
               <p key={p.slice(0, 20)}>{p}</p>
             ))}
           </Reveal>
-          <Reveal delay={0.2} className="mt-8">
-            <ButtonLink href="/about" variant="ocean">
-              Our story <ArrowRight />
-            </ButtonLink>
+          <Reveal delay={0.2}>
+            <dl className="mt-10 grid grid-cols-2 border-t border-ocean-200/70">
+              {about.milestones.map((m, i) => (
+                <div key={m.year} className={cn("border-b border-ocean-200/70 py-5", i % 2 === 1 && "border-l pl-5")}>
+                  <dt className="font-heading text-2xl text-ocean-950">{m.year}</dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-slate-600">{m.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+          <Reveal delay={0.3} className="mt-10">
+            <ViewAllLink href="/about">Read our story</ViewAllLink>
           </Reveal>
         </div>
       </div>
@@ -93,108 +92,168 @@ export function AboutSummary() {
   );
 }
 
+/* ── Academics: underline tabs, photo and text ──────────────────────────── */
 export function AcademicsPreview() {
   const [tab, setTab] = React.useState(academics.levels[0].id);
   const level = academics.levels.find((l) => l.id === tab)!;
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-sunrise-50/70 to-white py-24">
+    <section className="bg-white py-24 sm:py-32">
       <div className="container-x">
-        <SectionHeading eyebrow="Academics" title={<>ICSE & ISC, <span className="text-gradient-sun">step by step</span></>} text={academics.intro} />
-        <div className="mx-auto mt-12 max-w-4xl">
-          <div role="tablist" aria-label="School levels" className="flex gap-1 overflow-x-auto rounded-2xl bg-white p-1.5 ring-1 ring-ocean-100 [scrollbar-width:none]">
+        <SectionHeading eyebrow="Academics" title={<>ICSE and ISC, <span className="text-gradient-sun">step by step</span></>} text={academics.intro} />
+        <div className="mx-auto mt-14 max-w-5xl">
+          <div role="tablist" aria-label="School levels" className="flex gap-6 overflow-x-auto border-b border-ocean-100 [scrollbar-width:none] sm:justify-center sm:gap-10">
             {academics.levels.map((l) => (
               <button
                 key={l.id}
                 role="tab"
                 aria-selected={tab === l.id}
                 onClick={() => setTab(l.id)}
-                className={cn("relative flex-1 rounded-xl px-4 py-3 text-sm font-semibold whitespace-nowrap transition-colors", tab === l.id ? "text-white" : "text-ocean-800 hover:bg-ocean-50")}
+                className={cn(
+                  "relative pb-4 text-[15px] font-medium whitespace-nowrap transition-colors duration-300",
+                  tab === l.id ? "text-ocean-950" : "text-slate-500 hover:text-ocean-900",
+                )}
               >
-                {tab === l.id && <motion.span layoutId="acad-tab" className="absolute inset-0 rounded-xl bg-gradient-to-r from-ocean-800 to-ocean-600" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
-                <span className="relative">{l.label}</span>
+                {l.label}
+                {tab === l.id && (
+                  <motion.span layoutId="acad-tab" className="absolute inset-x-0 -bottom-px h-0.5 bg-sunrise-500" transition={{ duration: 0.5, ease }} />
+                )}
               </button>
             ))}
           </div>
           <AnimatePresence mode="wait">
             <motion.div
               key={level.id}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.3 }}
-              className="glass mt-5 grid items-center gap-6 rounded-[1.75rem] p-5 sm:grid-cols-[minmax(0,15rem)_1fr] sm:p-7"
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.45, ease }}
+              className="mt-12 grid items-center gap-10 md:grid-cols-2 md:gap-14"
             >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.94, rotate: -2 }}
-                animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                transition={{ duration: 0.4 }}
-                className="overflow-hidden rounded-2xl shadow-lg"
-              >
-                <Photo name={level.photo} sizes="(max-width:640px) 100vw, 240px" className="aspect-[4/3] w-full sm:aspect-[4/5]" />
-              </motion.div>
+              <div className="overflow-hidden rounded-2xl">
+                <Photo name={level.photo} sizes="(max-width:768px) 100vw, 45vw" className="aspect-[4/3] w-full" />
+              </div>
               <div>
-                <h3 className="text-2xl font-bold">
-                  {level.label} <span className="text-base font-medium text-slate-500">· {level.grades}</span>
+                <p className="text-[11px] font-semibold tracking-[0.22em] text-sunrise-600 uppercase">{level.grades}</p>
+                <h3 className="mt-3 text-3xl font-normal sm:text-4xl">
+                  {level.label}
                   <Tbc show={"tbc" in level && !!level.tbc} />
                 </h3>
-                <ul className="mt-4 space-y-2.5">
-                  {level.points.map((p, i) => (
-                    <motion.li key={p} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.08 * i }} className="flex gap-3 text-slate-700">
-                      <span className="mt-2 size-2 shrink-0 rounded-full bg-sunrise-500" />
+                <ul className="mt-6 border-t border-ocean-100">
+                  {level.points.map((p) => (
+                    <li key={p} className="border-b border-ocean-100 py-3.5 text-[15.5px] text-slate-700">
                       {p}
-                    </motion.li>
+                    </li>
                   ))}
                 </ul>
+                <div className="mt-8">
+                  <ViewAllLink href="/academics">Explore academics</ViewAllLink>
+                </div>
               </div>
             </motion.div>
           </AnimatePresence>
-          <div className="mt-8 text-center">
-            <ButtonLink href="/academics" variant="outline">
-              Explore academics <ArrowRight />
-            </ButtonLink>
-          </div>
         </div>
       </div>
     </section>
   );
 }
 
+/* ── Facilities: refined bento of photo tiles ───────────────────────────── */
 export function FacilitiesPreview() {
+  const tiles = facilities.filter((f) => f.photo).slice(0, 5);
   return (
-    <section className="py-24">
+    <section className="bg-white pb-24 sm:pb-32">
       <div className="container-x">
-        <SectionHeading eyebrow="Facilities" title={<>Spaces that make <span className="text-gradient-sun">learning joyful</span></>} />
-        <Stagger className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {facilities.map((f) => {
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading center={false} eyebrow="Campus & facilities" title={<>Spaces made for <span className="text-gradient-sun">learning</span></>} />
+          <Reveal>
+            <ViewAllLink href="/facilities">All facilities</ViewAllLink>
+          </Reveal>
+        </div>
+        <Stagger className="mt-12 grid auto-rows-[220px] grid-cols-1 gap-4 sm:grid-cols-2 lg:auto-rows-[250px] lg:grid-cols-4">
+          {tiles.map((f, i) => {
             const Icon = facilityIcons[f.icon];
+            const big = i === 0;
             return (
-              <StaggerItem key={f.title}>
-                <motion.div whileHover={{ y: -6, rotateX: 4, rotateY: -4 }} transition={{ type: "spring", stiffness: 260, damping: 20 }} className="group h-full overflow-hidden rounded-3xl bg-white ring-1 ring-ocean-100 transition-shadow [transform-style:preserve-3d] hover:shadow-[0_24px_50px_-24px_rgba(19,69,155,0.5)]">
-                  <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-ocean-700 to-ocean-500">
-                    {f.photo ? (
-                      <Photo name={f.photo} sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 25vw" className="size-full transition-transform duration-700 group-hover:scale-110" />
-                    ) : (
-                      <Icon aria-hidden className="absolute inset-0 m-auto size-16 text-white/40" />
-                    )}
-                    <span className="absolute bottom-3 left-3 grid size-10 place-items-center rounded-xl bg-white/90 text-ocean-700 shadow backdrop-blur transition-colors group-hover:bg-ocean-700 group-hover:text-white">
-                      <Icon className="size-5" />
-                    </span>
-                  </div>
-                  <div className="p-5">
-                    <h3 className="text-lg font-bold">
+              <StaggerItem key={f.title} className={cn(big && "sm:col-span-2 sm:row-span-2")}>
+                <Link
+                  href="/facilities"
+                  className="group relative block size-full overflow-hidden rounded-2xl bg-ocean-900"
+                >
+                  {f.photo && (
+                    <Photo
+                      name={f.photo}
+                      sizes={big ? "(max-width:640px) 100vw, 50vw" : "(max-width:640px) 100vw, 25vw"}
+                      className="absolute inset-0 size-full transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
+                    />
+                  )}
+                  <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ocean-950/90 via-ocean-950/25 to-transparent" />
+                  <span className="absolute inset-x-0 bottom-0 p-6">
+                    <Icon aria-hidden strokeWidth={1.4} className="size-5 text-sunrise-300" />
+                    <span className={cn("mt-3 block font-heading text-white", big ? "text-3xl" : "text-xl")}>
                       {f.title}
                       <Tbc show={f.tbc} />
-                    </h3>
-                    <p className="mt-1.5 text-sm text-slate-600">{f.text}</p>
-                  </div>
-                </motion.div>
+                    </span>
+                    <span
+                      className={cn(
+                        "mt-1.5 block max-w-sm text-sm leading-relaxed text-white/75",
+                        !big && "max-h-0 overflow-hidden opacity-0 transition-all duration-500 group-hover:max-h-20 group-hover:opacity-100",
+                      )}
+                    >
+                      {f.text}
+                    </span>
+                  </span>
+                </Link>
               </StaggerItem>
             );
           })}
         </Stagger>
-        <Reveal className="mt-10 text-center">
-          <ButtonLink href="/facilities" variant="outline">
-            See all facilities <ArrowRight />
+      </div>
+    </section>
+  );
+}
+
+/* ── Life at school: lead photo, events list, gallery ───────────────────── */
+export function EventsAndGallery() {
+  const list = events.slice(0, 3);
+  return (
+    <section className="bg-ivory py-24 sm:py-32">
+      <div className="container-x">
+        <SectionHeading
+          eyebrow="Life at school"
+          title={<>Days worth <span className="text-gradient-sun">remembering</span></>}
+          text="Annual Day, Sports Day, exhibitions and the everyday moments in between."
+        />
+        <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <Reveal className="lg:col-span-7">
+            <div className="overflow-hidden rounded-2xl">
+              <Photo name={list[0].photo} sizes="(max-width:1024px) 100vw, 58vw" className="aspect-[16/11] w-full" />
+            </div>
+          </Reveal>
+          <Stagger as="ol" className="border-t border-ocean-200/70 lg:col-span-5">
+            {list.map((e) => (
+              <StaggerItem key={e.title} className="border-b border-ocean-200/70 py-6">
+                <div className="flex items-baseline justify-between gap-4">
+                  <p className="text-[11px] font-semibold tracking-[0.22em] text-sunrise-600 uppercase">{e.category}</p>
+                  <p className="text-xs text-slate-500">{e.date}</p>
+                </div>
+                <h3 className="mt-2 text-2xl font-normal">
+                  {e.title}
+                  <Tbc show={e.tbc} />
+                </h3>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">{e.text}</p>
+              </StaggerItem>
+            ))}
+            <Reveal className="pt-8">
+              <ViewAllLink href="/news-events">News & events</ViewAllLink>
+            </Reveal>
+          </Stagger>
+        </div>
+        <div className="mt-20">
+          <GalleryGrid limit={8} showFilters={false} />
+        </div>
+        <Reveal className="mt-10 flex justify-center">
+          <ButtonLink href="/gallery" variant="outline">
+            View the gallery <ArrowRight />
           </ButtonLink>
         </Reveal>
       </div>
@@ -202,169 +261,59 @@ export function FacilitiesPreview() {
   );
 }
 
-export function EventsAndGallery() {
+/* ── Notices ─────────────────────────────────────────────────────────────── */
+export function NoticeBoard() {
   return (
-    <section className="bg-gradient-to-b from-white via-ocean-50/60 to-white py-24">
-      <div className="container-x">
-        <SectionHeading eyebrow="Events & gallery" title={<>Life at <span className="text-gradient-sun">KPS</span></>} text="Annual Day, Sports Day, celebrations and everyday moments on campus." />
-        <Stagger className="mt-12 grid gap-4 md:grid-cols-3">
-          {events.slice(0, 3).map((e) => (
-            <StaggerItem key={e.title}>
-              <article className="group h-full overflow-hidden rounded-3xl bg-white ring-1 ring-ocean-100 transition hover:-translate-y-1 hover:shadow-lg">
-                <div className="relative aspect-[16/9] overflow-hidden">
-                  <Photo name={e.photo} sizes="(max-width:768px) 100vw, 33vw" className="size-full transition-transform duration-700 group-hover:scale-110" />
-                  <span className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ocean-800 shadow backdrop-blur">
-                    <CalendarDays className="size-3.5" /> {e.date}
-                  </span>
-                </div>
-                <div className="p-5">
-                  <p className="text-xs font-semibold text-sunrise-600 uppercase">{e.category}</p>
-                  <h3 className="mt-0.5 font-bold">
-                    {e.title}
-                    <Tbc show={e.tbc} />
-                  </h3>
-                  <p className="mt-1 text-sm text-slate-600">{e.text}</p>
-                </div>
-              </article>
+    <section className="bg-white py-24 sm:py-32">
+      <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+        <SectionHeading
+          center={false}
+          eyebrow="Notice board"
+          title={<>For parents and <span className="text-gradient-sun">students</span></>}
+          text="The latest notices from the school office."
+        />
+        <Stagger as="ul" className="border-t border-ocean-100">
+          {notices.map((n) => (
+            <StaggerItem key={n.title} className="group grid grid-cols-[7rem_1fr] items-baseline gap-4 border-b border-ocean-100 py-5 sm:grid-cols-[8rem_1fr_auto]">
+              <span className="text-[11px] font-semibold tracking-[0.2em] text-sunrise-600 uppercase">{n.tag}</span>
+              <span className="text-[16px] text-ocean-950">
+                {n.title}
+                <Tbc show={n.tbc} />
+              </span>
+              <span className="col-start-2 text-xs text-slate-500 sm:col-start-auto">{n.date}</span>
             </StaggerItem>
           ))}
         </Stagger>
-        <div className="mt-12">
-          <GalleryGrid limit={8} showFilters={false} />
-        </div>
-        <Reveal className="mt-6 flex flex-wrap justify-center gap-3">
-          <ButtonLink href="/gallery" variant="ocean">
-            Open the gallery <ArrowRight />
-          </ButtonLink>
-          <ButtonLink href="/news-events" variant="outline">
-            News & events
-          </ButtonLink>
-        </Reveal>
       </div>
     </section>
   );
 }
 
-export function Testimonials() {
-  const [i, setI] = React.useState(0);
-  React.useEffect(() => {
-    if (testimonials.length < 2) return;
-    const t = window.setInterval(() => setI((x) => (x + 1) % testimonials.length), 6000);
-    return () => window.clearInterval(t);
-  }, []);
-  return (
-    <section className="py-24">
-      <div className="container-x">
-        <SectionHeading eyebrow="Parent voices" title={<>What families <span className="text-gradient-sun">tell us</span></>} />
-        <Reveal className="mx-auto mt-12 max-w-3xl">
-          {testimonials.length > 0 ? (
-            <div className="glass relative overflow-hidden rounded-[2rem] p-8 sm:p-12">
-              <MessageSquareQuote className="size-10 text-sunrise-400" />
-              <AnimatePresence mode="wait">
-                <motion.figure key={i} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.4 }}>
-                  <blockquote className="mt-4 text-xl leading-relaxed text-ocean-950 sm:text-2xl">&ldquo;{testimonials[i].quote}&rdquo;</blockquote>
-                  <figcaption className="mt-6 text-sm">
-                    <span className="font-bold text-ocean-900">{testimonials[i].name}</span>
-                    <span className="text-slate-500"> · {testimonials[i].role}</span>
-                  </figcaption>
-                </motion.figure>
-              </AnimatePresence>
-              <div className="mt-6 flex gap-2">
-                {testimonials.map((_, k) => (
-                  <button key={k} onClick={() => setI(k)} aria-label={`Show testimonial ${k + 1}`} className={cn("h-2 rounded-full transition-all", k === i ? "w-8 bg-sunrise-500" : "w-2 bg-ocean-200")} />
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div className="glass relative overflow-hidden rounded-[2rem] p-8 text-center sm:p-12">
-              <HeartHandshake className="mx-auto size-12 text-sunrise-500" />
-              <p className="mt-4 text-xl leading-relaxed text-ocean-950 sm:text-2xl">
-                Generations of Kanyakumari families have studied here. Are you a parent or former student?
-              </p>
-              <p className="mt-3 text-slate-600">We would love to share your story on this page.</p>
-              <div className="mt-6">
-                <ButtonLink href="/contact#enquiry" variant="ocean">
-                  Share your story
-                </ButtonLink>
-              </div>
-            </div>
-          )}
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-export function NoticeBoard() {
-  return (
-    <section className="relative overflow-hidden py-24">
-      <div className="blob top-0 right-10 size-96 bg-sunrise-200/60" />
-      <div className="blob bottom-0 left-0 size-80 bg-ocean-200/60" />
-      <div className="container-x relative grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
-        <SectionHeading center={false} eyebrow="Notice board" title={<>What&apos;s <span className="text-gradient-sun">happening</span></>} text="Important notices for parents and students. Check back often." />
-        <Reveal>
-          <div className="glass rounded-[2rem] p-3 sm:p-4">
-            <div className="flex items-center gap-2 px-3 pt-2 pb-3">
-              <span className="relative grid size-9 place-items-center rounded-xl bg-ocean-800 text-white">
-                <Bell className="size-4" />
-                <span className="absolute -top-1 -right-1 size-2.5 animate-ping rounded-full bg-sunrise-500" />
-              </span>
-              <span className="font-heading font-bold text-ocean-950">Latest notices</span>
-            </div>
-            <ul className="space-y-2">
-              {notices.map((n, i) => (
-                <motion.li
-                  key={n.title}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08 }}
-                  className="flex items-center gap-4 rounded-2xl bg-white/80 p-4 transition hover:bg-white hover:shadow"
-                >
-                  <span className="rounded-lg bg-sunrise-100 px-2.5 py-1 text-[11px] font-bold whitespace-nowrap text-sunrise-700 uppercase">{n.tag}</span>
-                  <span className="flex-1 text-sm font-medium text-ocean-950">
-                    {n.title}
-                    <Tbc show={n.tbc} />
-                  </span>
-                  <span className="hidden text-xs whitespace-nowrap text-slate-500 sm:block">{n.date}</span>
-                </motion.li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
+/* ── Admissions call to action: full-bleed photo ─────────────────────────── */
 export function AdmissionCTA() {
   return (
-    <section className="px-3 py-12 sm:px-5">
-      <Reveal>
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-sunrise-500 via-sunrise-600 to-ocean-800 px-6 py-16 text-center text-white sm:px-12 sm:py-20">
-          <motion.div aria-hidden className="absolute -top-24 left-1/2 size-72 -translate-x-1/2 rounded-full bg-gold-400/50 blur-3xl" animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 6, repeat: Infinity }} />
-          <Waves className="absolute inset-x-0 bottom-0 h-16 w-full text-white/10" />
-          <p className="relative text-sm font-semibold tracking-[0.2em] text-sunrise-100 uppercase">Admissions open</p>
-          <h2 className="relative mx-auto mt-3 max-w-3xl text-4xl font-extrabold text-white sm:text-5xl">Give your child a place to rise, in {school.admissionsYear}</h2>
-          <p className="relative mx-auto mt-4 max-w-xl text-lg text-white/85">Nursery to Grade 12 · ICSE & ISC · English medium · Kanyakumari</p>
-          <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-            <ButtonLink href="/admissions#enquiry" size="lg" variant="glass" glow>
-              Admission Enquiry <ArrowRight />
+    <section className="grain relative isolate overflow-hidden bg-ocean-950 py-28 text-white sm:py-36">
+      <Photo name="students-waving" alt="" sizes="100vw" className="absolute inset-0 -z-10 size-full opacity-35" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ocean-950 via-ocean-950/85 to-ocean-950/40" />
+      <div className="container-x">
+        <Reveal className="max-w-2xl">
+          <p className="eyebrow text-sunrise-300">Admissions {school.admissionsYear}</p>
+          <h2 className="mt-5 text-[2.4rem] leading-[1.08] font-normal text-white sm:text-6xl">
+            Come and see the school <span className="text-gradient-sun">for yourself</span>
+          </h2>
+          <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-white/75">
+            Walk the campus, meet our teachers and ask every question you have. Admissions are open from Nursery to Grade 12.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <ButtonLink href="/admissions#enquiry" size="lg">
+              Book a Campus Visit <ArrowRight />
             </ButtonLink>
-            <ButtonLink href="/admissions" size="lg" variant="ghost" className="text-white hover:bg-white/10">
+            <ViewAllLink href="/admissions" light>
               How admission works
-            </ButtonLink>
+            </ViewAllLink>
           </div>
-        </div>
-      </Reveal>
+        </Reveal>
+      </div>
     </section>
-  );
-}
-
-export function ViewAllLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <Link href={href} className="inline-flex items-center gap-1 text-sm font-semibold text-ocean-700 hover:text-ocean-900">
-      {children} <ArrowRight className="size-4" />
-    </Link>
   );
 }

@@ -23,7 +23,6 @@ export const school = {
   alias: "Kaypeeyes",
   tagline: "Rooted in Excellence Since 1980",
   subline: "ICSE & ISC education from Nursery to Grade 12 in Kanyakumari",
-  tamilWelcome: "கன்னியாகுமரி பப்ளிக் பள்ளிக்கு உங்களை அன்புடன் வரவேற்கிறோம்",
   founded: FOUNDED,
   // Fixed on purpose so server and browser always agree. Update each year if you like.
   yearsOfService: 45,
@@ -102,7 +101,6 @@ export const marqueeWords = [
    Only real numbers are shown. Fill students / teachers / results to show them. */
 export const counters: { label: string; value: number | null; suffix?: string; tbc?: boolean }[] = [
   { label: "Years since 1980", value: school.yearsOfService, suffix: "+" },
-  { label: "Class levels, Nursery to 12", value: 14 },
   { label: "Board streams, ICSE & ISC", value: 2 },
   { label: "Students", value: null, suffix: "+", tbc: true }, // [TO CONFIRM]
   { label: "Teachers", value: null, suffix: "+", tbc: true }, // [TO CONFIRM]

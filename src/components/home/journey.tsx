@@ -1,67 +1,50 @@
 "use client";
 
 import * as React from "react";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { journey } from "@/data/school";
 import { SectionHeading } from "../ui/section-heading";
 
-/** A student's journey from Nursery to Grade 12, drawn as a path along the shore that fills as you scroll. */
+/** A child's path from Nursery to Grade 12. The gold line fills as you scroll. */
 export function Journey() {
   const ref = React.useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 55%"] });
-  const progress = useSpring(scrollYProgress, { stiffness: 80, damping: 24 });
-  const walkerY = useTransform(progress, [0, 1], ["0%", "100%"]);
+  const progress = useSpring(scrollYProgress, { stiffness: 60, damping: 22 });
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-white via-ocean-50/70 to-white py-24">
+    <section className="bg-ivory py-24 sm:py-32">
       <div className="container-x">
         <SectionHeading
-          eyebrow="One school, every step"
-          title={<>A journey from <span className="text-gradient-sun">Nursery to Grade 12</span></>}
-          text="Scroll along the shore to follow a child's path through our school."
+          eyebrow="One school, every stage"
+          title={<>From Nursery to <span className="text-gradient-sun">Grade 12</span></>}
+          text="A child can start in Nursery and finish Grade 12 here, with teachers who watch them grow."
         />
 
         <div ref={ref} className="relative mx-auto mt-16 max-w-4xl">
-          {/* the path */}
-          <div className="absolute top-0 bottom-0 left-6 w-1.5 -translate-x-1/2 rounded-full bg-ocean-100 md:left-1/2">
-            <motion.div
-              style={{ scaleY: progress }}
-              className="absolute inset-0 origin-top rounded-full bg-gradient-to-b from-sunrise-400 via-sunrise-500 to-ocean-600"
-            />
-            <motion.div
-              style={{ top: walkerY }}
-              className="absolute left-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white shadow-lg ring-4 ring-sunrise-300"
-              aria-hidden
-            >
-              <span className="text-lg">🎒</span>
-            </motion.div>
+          <div className="absolute top-2 bottom-2 left-5 w-px bg-ocean-200 md:left-1/2">
+            <motion.div style={{ scaleY: progress }} className="absolute inset-0 origin-top bg-sunrise-500" />
           </div>
 
-          <ol className="space-y-12">
+          <ol className="space-y-10 sm:space-y-14">
             {journey.map((step, i) => {
               const left = i % 2 === 0;
               return (
-                <li key={step.stage} className="relative md:grid md:grid-cols-2 md:gap-16">
-                  <motion.span
-                    initial={{ scale: 0 }}
-                    whileInView={{ scale: 1 }}
-                    viewport={{ once: true, margin: "-120px" }}
-                    transition={{ type: "spring", stiffness: 300, damping: 18 }}
-                    className="absolute top-6 left-6 z-10 grid size-10 -translate-x-1/2 place-items-center rounded-full bg-ocean-800 font-heading text-sm font-bold text-white ring-4 ring-white md:left-1/2"
-                  >
-                    {i + 1}
-                  </motion.span>
+                <li key={step.stage} className="relative md:grid md:grid-cols-2 md:gap-20">
+                  <span className="absolute top-1.5 left-5 z-10 grid size-3 -translate-x-1/2 place-items-center rounded-full bg-ivory ring-1 ring-sunrise-500 md:left-1/2">
+                    <span className="size-1.5 rounded-full bg-sunrise-500" />
+                  </span>
                   <motion.div
-                    initial={{ opacity: 0, x: left ? -40 : 40 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, margin: "-120px" }}
-                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className={`ml-16 md:ml-0 ${left ? "md:col-start-1 md:text-right" : "md:col-start-2"}`}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-100px" }}
+                    transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                    className={`ml-12 md:ml-0 ${left ? "md:col-start-1 md:text-right" : "md:col-start-2"}`}
                   >
-                    <div className="glass rounded-3xl p-6 transition-shadow hover:shadow-xl">
-                      <h3 className="text-xl font-bold">{step.stage}</h3>
-                      <p className="mt-2 text-slate-600">{step.text}</p>
-                    </div>
+                    <p className="font-sans text-[11px] font-semibold tracking-[0.22em] text-sunrise-600 uppercase">
+                      Stage {String(i + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="mt-2 text-2xl font-normal">{step.stage}</h3>
+                    <p className="mt-2 leading-relaxed text-slate-600">{step.text}</p>
                   </motion.div>
                 </li>
               );

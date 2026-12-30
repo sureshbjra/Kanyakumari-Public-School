@@ -26,71 +26,65 @@ const span = { lg: "md:col-span-2 md:row-span-2", md: "md:col-span-2", sm: "" };
 
 export function Bento() {
   return (
-    <section className="relative py-24">
+    <section className="bg-white py-24 sm:py-32">
       <div className="container-x">
-        <SectionHeading
-          eyebrow="Why families choose us"
-          title={<>Why <span className="text-gradient-sun">Kanyakumari Public School</span></>}
-          text="Everything a child needs to grow: strong academics, caring teachers and a campus full of life."
-        />
+        <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+          <SectionHeading
+            center={false}
+            eyebrow="Why families choose us"
+            title={<>An education that is <span className="text-gradient-sun">personal</span>, and proven</>}
+          />
+          <p className="max-w-md text-[17px] leading-relaxed text-slate-600 lg:justify-self-end">
+            Strong academics, teachers who know every child, and a campus with room to play, perform and explore.
+          </p>
+        </div>
         <motion.div
-          variants={stagger(0.07)}
+          variants={stagger(0.06)}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-80px" }}
-          className="mt-14 grid auto-rows-[minmax(170px,auto)] grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4"
+          className="mt-14 grid auto-rows-[minmax(180px,auto)] grid-cols-1 gap-px overflow-hidden rounded-2xl border border-ocean-100 bg-ocean-100 sm:grid-cols-2 md:grid-cols-4"
         >
-          {whyChoose.map((item, i) => {
+          {whyChoose.map((item) => {
             const Icon = icons[item.icon];
             const big = item.size === "lg";
             return (
               <motion.article
                 key={item.title}
                 variants={fadeUp}
-                whileHover={{ y: -6 }}
-                transition={{ type: "spring", stiffness: 300, damping: 22 }}
                 className={cn(
-                  "group relative overflow-hidden rounded-[1.75rem] p-6 ring-1 transition-shadow duration-300",
+                  "group relative overflow-hidden p-7 transition-colors duration-500",
                   span[item.size],
-                  big
-                    ? "bg-gradient-to-br from-ocean-900 via-ocean-800 to-ocean-600 text-white ring-ocean-700 hover:shadow-[0_30px_60px_-20px_rgba(19,69,155,0.7)]"
-                    : i % 3 === 1
-                      ? "bg-sunrise-50 ring-sunrise-100 hover:shadow-[0_24px_50px_-22px_rgba(249,132,26,0.55)]"
-                      : "bg-white ring-ocean-100 hover:shadow-[0_24px_50px_-22px_rgba(38,114,224,0.45)]",
+                  big ? "grain flex flex-col justify-end bg-ocean-950 text-white" : "bg-white hover:bg-ivory",
                 )}
               >
                 {big && (
                   <>
-                    <Photo name="students-waving" alt="" sizes="(max-width:768px) 100vw, 50vw" className="absolute inset-0 size-full opacity-45 transition-transform duration-1000 group-hover:scale-105" />
-                    <div aria-hidden className="absolute inset-0 bg-gradient-to-br from-ocean-950/95 via-ocean-900/70 to-ocean-800/20" />
+                    <Photo
+                      name="students-waving"
+                      alt=""
+                      sizes="(max-width:768px) 100vw, 50vw"
+                      className="absolute inset-0 size-full opacity-60 transition-transform duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                    />
+                    <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ocean-950 via-ocean-950/60 to-ocean-950/10" />
                   </>
                 )}
-                <div
+                <Icon
                   aria-hidden
-                  className={cn(
-                    "absolute -right-10 -bottom-10 size-40 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100",
-                    big ? "bg-sunrise-400/40" : "bg-ocean-300/40",
-                  )}
+                  strokeWidth={1.4}
+                  className={cn("relative size-7", big ? "text-sunrise-300" : "text-sunrise-500")}
                 />
-                <span
-                  className={cn(
-                    "relative grid size-12 place-items-center rounded-2xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6",
-                    big ? "bg-white/15 text-sunrise-300" : "bg-gradient-to-br from-ocean-500 to-ocean-700 text-white",
-                  )}
-                >
-                  <Icon className="size-6" />
-                </span>
-                <h3 className={cn("relative mt-5 font-bold", big ? "text-3xl text-white sm:text-4xl" : "text-lg")}>
+                <h3 className={cn("relative mt-6 font-normal", big ? "max-w-sm text-3xl text-white sm:text-[2.4rem] sm:leading-tight" : "text-xl")}>
                   {item.title}
                 </h3>
-                <p className={cn("relative mt-2 leading-relaxed", big ? "max-w-sm text-lg text-ocean-100" : "text-sm text-slate-600")}>
+                <p className={cn("relative mt-2.5 leading-relaxed", big ? "max-w-sm text-[17px] text-white/75" : "text-[15px] text-slate-600")}>
                   {item.text}
                 </p>
-                {big && (
-                  <svg viewBox="0 0 200 60" className="absolute right-4 bottom-4 w-40 text-white/20" aria-hidden>
-                    <path d="M0 30c25-16 50-16 75 0s50 16 75 0 35-12 50-6" stroke="currentColor" strokeWidth="4" fill="none" />
-                    <path d="M0 48c25-16 50-16 75 0s50 16 75 0 35-12 50-6" stroke="currentColor" strokeWidth="4" fill="none" />
-                  </svg>
+                {!big && (
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-7 bottom-0 h-px origin-left scale-x-0 bg-sunrise-400 transition-transform duration-700 group-hover:scale-x-100"
+                  />
                 )}
               </motion.article>
             );

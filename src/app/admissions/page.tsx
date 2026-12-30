@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { canon } from "@/lib/utils";
-import { FileCheck2, GraduationCap, Phone } from "lucide-react";
+import { Check, Phone } from "lucide-react";
 import { admissions, school, telHref } from "@/data/school";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -18,9 +18,9 @@ export const metadata: Metadata = {
 export default function AdmissionsPage() {
   return (
     <>
-      <PageHero photo="students-waving" crumb="Admissions" eyebrow={`Admissions open ${school.admissionsYear}`} title="Begin your child's journey with us" highlight="journey" text="Five simple steps from your first enquiry to your child's first day at Kanyakumari Public School." />
+      <PageHero photo="students-waving" crumb="Admissions" eyebrow={`Admissions open ${school.admissionsYear}`} title="Begin your child's journey with us" highlight="journey" text="Five clear steps, from your first call to your child's first day." />
 
-      <section className="py-24">
+      <section className="bg-white py-24 sm:py-32">
         <div className="container-x">
           <SectionHeading eyebrow="How it works" title={<>Admission in <span className="text-gradient-sun">five steps</span></>} />
           <div className="mt-14">
@@ -29,30 +29,30 @@ export default function AdmissionsPage() {
         </div>
       </section>
 
-      <section className="bg-gradient-to-b from-ocean-50/70 to-white py-24">
-        <div className="container-x grid gap-6 lg:grid-cols-2">
-          <Reveal className="rounded-[2rem] bg-white p-8 ring-1 ring-ocean-100">
-            <GraduationCap className="size-10 text-ocean-600" />
-            <h2 className="mt-4 text-2xl font-bold">Eligibility</h2>
-            <div className="mt-5 divide-y divide-ocean-100 overflow-hidden rounded-2xl ring-1 ring-ocean-100">
+      <section className="bg-ivory py-24 sm:py-32">
+        <div className="container-x grid gap-16 lg:grid-cols-2 lg:gap-20">
+          <Reveal>
+            <p className="eyebrow">Eligibility</p>
+            <h2 className="mt-5 text-[2rem] font-normal sm:text-[2.4rem]">Who can apply</h2>
+            <dl className="mt-8 border-t border-ocean-200/70">
               {admissions.eligibility.map((e) => (
-                <div key={e.grade} className="grid grid-cols-[8rem_1fr] gap-4 bg-white px-4 py-3 text-sm transition hover:bg-ocean-50">
-                  <span className="font-semibold text-ocean-900">{e.grade}</span>
-                  <span className="text-slate-600">{e.rule}</span>
+                <div key={e.grade} className="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-ocean-200/70 py-4 text-[15px]">
+                  <dt className="font-medium text-ocean-950">{e.grade}</dt>
+                  <dd className="text-slate-600">{e.rule}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </Reveal>
-          <Reveal delay={0.1} className="rounded-[2rem] bg-white p-8 ring-1 ring-ocean-100">
-            <FileCheck2 className="size-10 text-sunrise-500" />
-            <h2 className="mt-4 text-2xl font-bold">
-              Documents to bring
+          <Reveal delay={0.1}>
+            <p className="eyebrow">Documents</p>
+            <h2 className="mt-5 text-[2rem] font-normal sm:text-[2.4rem]">
+              What to bring
               <Tbc show={admissions.documentsTbc} />
             </h2>
-            <Stagger as="ul" className="mt-5 space-y-2.5">
+            <Stagger as="ul" className="mt-8 border-t border-ocean-200/70">
               {admissions.documents.map((d) => (
-                <StaggerItem as="li" key={d} className="flex items-center gap-3 rounded-xl bg-sunrise-50 px-4 py-3 text-sm text-ocean-950">
-                  <span className="grid size-6 place-items-center rounded-full bg-sunrise-500 text-xs font-bold text-white">✓</span>
+                <StaggerItem as="li" key={d} className="flex items-center gap-4 border-b border-ocean-200/70 py-4 text-[15px] text-ocean-950">
+                  <Check className="size-4 shrink-0 text-sunrise-600" strokeWidth={2} />
                   {d}
                 </StaggerItem>
               ))}
@@ -61,15 +61,15 @@ export default function AdmissionsPage() {
         </div>
       </section>
 
-      <section className="py-24">
-        <div className="container-x grid items-start gap-10 lg:grid-cols-[1fr_1.3fr]">
-          <div>
-            <SectionHeading center={false} eyebrow="Enquire" title={<>Have a question? <span className="text-gradient-sun">Ask us</span></>} text={`The school office is open ${school.officeHours}.`} />
-            <Reveal delay={0.1} className="mt-6 space-y-3">
+      <section className="bg-white py-24 sm:py-32">
+        <div className="container-x grid items-start gap-14 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28">
+            <SectionHeading center={false} eyebrow="Visit or enquire" title={<>Questions? <span className="text-gradient-sun">Talk to us</span></>} text={`The school office is open ${school.officeHours}. Call, or leave your details and we will call you back.`} />
+            <Reveal delay={0.1} className="mt-8 border-t border-ocean-100">
               {school.phones.map((p) => (
-                <a key={p} href={telHref(p)} className="flex items-center gap-3 rounded-2xl bg-white p-4 font-semibold text-ocean-900 ring-1 ring-ocean-100 transition hover:-translate-y-0.5 hover:shadow-md">
-                  <span className="grid size-10 place-items-center rounded-xl bg-ocean-800 text-white"><Phone className="size-4" /></span>
+                <a key={p} href={telHref(p)} className="group flex items-center justify-between border-b border-ocean-100 py-5 font-heading text-xl text-ocean-950">
                   {p}
+                  <Phone className="size-4 text-sunrise-600 transition-transform duration-500 group-hover:-rotate-12" />
                 </a>
               ))}
             </Reveal>

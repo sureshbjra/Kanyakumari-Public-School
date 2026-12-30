@@ -13,7 +13,7 @@ export default function GalleryPage() {
   return (
     <>
       <PageHero photo="dance-stage" crumb="Gallery" eyebrow="Moments" title="Moments we treasure" highlight="treasure" text="Annual Day, Sports Day, celebrations and everyday school life. Tap any picture to open it." />
-      <section className="py-20">
+      <section className="bg-white py-24 sm:py-28">
         <div className="container-x">
           <GalleryGrid />
           <p className="mt-10 text-center text-sm text-slate-500">

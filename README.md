@@ -19,7 +19,7 @@ Node.js 18.18 or newer (20+ recommended).
 
 | Route | What is on it |
 | --- | --- |
-| `/` | 3D hero, kinetic headline, marquee, about, bento "Why choose us", academics tabs, Nursery→12 scroll journey, facilities, counters, events + gallery, parent voices, notice board, admission CTA, contact + map + enquiry form |
+| `/` | Full-bleed cinematic hero, about, "Why families choose us" bento, academics tabs, facilities, Nursery to 12 scroll journey, events and gallery, notice board, admission call to action, contact, map and enquiry form |
 | `/about` | History since 1980, vision & mission, principal's message, management |
 | `/academics` | Early years, primary, middle, ICSE, ISC, teaching approach |
 | `/facilities` | Classrooms, labs, library, sports, arts, transport, safety |

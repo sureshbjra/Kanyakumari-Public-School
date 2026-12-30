@@ -17,10 +17,10 @@ export default function ContactPage() {
     <>
       <PageHero photo="kanyakumari-sunrise" crumb="Contact" eyebrow="Get in touch" title="Come and see us by the sea" highlight="sea" text="Call, write or visit us in Kottaram East. We are happy to show you around." />
       <ContactBlock heading={false} />
-      <section className="pb-10">
+      <section className="border-t border-ocean-100 bg-ivory py-24 sm:py-32">
         <div className="container-x">
           <SectionHeading eyebrow="FAQ" title="Questions parents often ask" />
-          <div className="mx-auto mt-10 max-w-3xl">
+          <div className="mx-auto mt-14 max-w-3xl">
             <Faq items={faqs} />
           </div>
         </div>

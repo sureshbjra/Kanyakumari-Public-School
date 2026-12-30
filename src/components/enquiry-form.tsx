@@ -49,15 +49,15 @@ export function EnquiryForm({ className }: { className?: string }) {
 
   const field = (k: keyof Values) =>
     cn(
-      "peer w-full rounded-xl border bg-white/80 px-4 pt-5 pb-2 text-ocean-950 outline-none transition-all duration-200 placeholder-transparent focus:bg-white focus:ring-4",
+      "peer w-full rounded-lg border bg-white px-4 pt-5 pb-2 text-ocean-950 outline-none transition-all duration-200 placeholder-transparent focus:ring-4",
       touched[k] && errors[k]
         ? "border-rose-300 focus:border-rose-400 focus:ring-rose-100"
         : touched[k] && !errors[k]
           ? "border-emerald-300 focus:border-emerald-400 focus:ring-emerald-100"
-          : "border-ocean-100 focus:border-ocean-400 focus:ring-ocean-100",
+          : "border-ocean-200/80 focus:border-ocean-900 focus:ring-ocean-100",
     );
   const label =
-    "pointer-events-none absolute top-1.5 left-4 text-[11px] font-semibold text-slate-500 transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-sm peer-placeholder-shown:font-normal peer-focus:top-1.5 peer-focus:text-[11px] peer-focus:font-semibold peer-focus:text-ocean-600";
+    "pointer-events-none absolute top-1.5 left-4 text-[11px] font-semibold text-slate-500 transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-sm peer-placeholder-shown:font-normal peer-focus:top-1.5 peer-focus:text-[11px] peer-focus:font-semibold peer-focus:text-sunrise-600";
 
   const Err = ({ k }: { k: keyof Values }) => (
     <AnimatePresence>
@@ -75,13 +75,14 @@ export function EnquiryForm({ className }: { className?: string }) {
   );
 
   return (
-    <div id="enquiry" className={cn("glass relative scroll-mt-28 overflow-hidden rounded-[2rem] p-6 sm:p-8", className)}>
+    <div id="enquiry" className={cn("relative scroll-mt-28 overflow-hidden rounded-2xl border border-ocean-100 bg-ivory p-6 sm:p-10", className)}>
       <AnimatePresence mode="wait">
         {state !== "done" ? (
           <motion.form key="form" onSubmit={onSubmit} noValidate exit={{ opacity: 0, y: -10 }} className="space-y-4">
             <div>
-              <h3 className="text-2xl font-bold">Admission Enquiry {school.admissionsYear}</h3>
-              <p className="mt-1 text-sm text-slate-600">Share a few details and our office will get back to you.</p>
+              <p className="eyebrow">Admissions {school.admissionsYear}</p>
+              <h3 className="mt-4 text-3xl font-normal">Book a campus visit</h3>
+              <p className="mt-1 text-sm text-slate-600">Leave a few details and the school office will call you to arrange a visit or answer your questions.</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -123,24 +124,24 @@ export function EnquiryForm({ className }: { className?: string }) {
               <textarea id="message" rows={3} placeholder="Message (optional)" value={v.message} onChange={set("message")} className={cn(field("message"), "resize-none")} />
               <label htmlFor="message" className={label}>Message (optional)</label>
             </div>
-            <Button type="submit" size="lg" glow className="w-full sm:w-auto" disabled={state === "sending"}>
+            <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={state === "sending"}>
               {state === "sending" ? <Loader2 className="animate-spin" /> : <Send />}
-              {state === "sending" ? "Preparing…" : "Send enquiry"}
+              {state === "sending" ? "Preparing…" : "Send request"}
             </Button>
           </motion.form>
         ) : (
           <motion.div key="done" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="py-6 text-center">
             <svg viewBox="0 0 52 52" className="mx-auto size-20" aria-hidden>
-              <motion.circle cx="26" cy="26" r="24" fill="none" stroke="#10b981" strokeWidth="3" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6 }} />
-              <motion.path d="M15 27l7 7 15-15" fill="none" stroke="#10b981" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.5, duration: 0.4 }} />
+              <motion.circle cx="26" cy="26" r="24" fill="none" stroke="#b98d3e" strokeWidth="2" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6 }} />
+              <motion.path d="M15 27l7 7 15-15" fill="none" stroke="#b98d3e" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.5, duration: 0.4 }} />
             </svg>
-            <h3 className="mt-4 text-2xl font-bold">Thank you, {v.parent.split(" ")[0]}!</h3>
+            <h3 className="mt-4 text-3xl font-normal">Thank you, {v.parent.split(" ")[0]}!</h3>
             <p className="mx-auto mt-2 max-w-sm text-slate-600">Your enquiry for {v.child} ({v.grade}) is ready. Send it to the school office with one tap:</p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               {school.whatsapp && (
                 <a href={whatsappHref(summary)} target="_blank" rel="noopener noreferrer" className="rounded-full bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-white">Send on WhatsApp</a>
               )}
-              <a href={`mailto:${school.email.value}?subject=${encodeURIComponent(`Admission enquiry ${school.admissionsYear}`)}&body=${encodeURIComponent(summary)}`} className="rounded-full bg-ocean-800 px-5 py-2.5 text-sm font-semibold text-white">Send by email</a>
+              <a href={`mailto:${school.email.value}?subject=${encodeURIComponent(`Admission enquiry ${school.admissionsYear}`)}&body=${encodeURIComponent(summary)}`} className="rounded-full bg-ocean-950 px-5 py-2.5 text-sm font-semibold text-white">Send by email</a>
               <a href={telHref(school.phones[0])} className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ocean-800 ring-1 ring-ocean-200">Call {school.phones[0]}</a>
             </div>
             <button onClick={() => { setV(empty); setTouched({}); setState("idle"); }} className="mt-5 text-sm text-ocean-600 underline-offset-4 hover:underline">
