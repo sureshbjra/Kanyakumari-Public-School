@@ -1,19 +1,39 @@
 "use client";
 
 import * as React from "react";
-import dynamic from "next/dynamic";
+import { Photo } from "../ui/photo";
+import HeroScene from "./hero-scene";
 
-const HeroScene = dynamic(() => import("./hero-scene"), { ssr: false });
-
-/** Loads the 3D scene only on large screens, so phones never download it. */
+/**
+ * Keeps the server-rendered photo visible immediately on mobile and slow
+ * networks, while hydrating the unified interactive 3D stage seamlessly on
+ * tablet and desktop screens.
+ */
 export function HeroSceneLazy() {
-  const [show, setShow] = React.useState(false);
+  const [interactive, setInteractive] = React.useState(false);
+
   React.useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const update = () => setShow(mq.matches);
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setInteractive(mq.matches);
     update();
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
   }, []);
-  return <div className="aspect-[4/5] w-full">{show && <HeroScene />}</div>;
+
+  if (interactive) {
+    return <HeroScene />;
+  }
+
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden bg-[#f6dfa9]">
+      <div className="parallax-hero absolute inset-x-0 -top-[10%] bottom-0">
+        <Photo
+          name="kanyakumari-sunrise"
+          priority
+          sizes="100vw"
+          className="hero-zoom size-full object-[54%_42%]"
+        />
+      </div>
+    </div>
+  );
 }

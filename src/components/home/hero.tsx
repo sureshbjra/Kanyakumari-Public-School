@@ -3,10 +3,9 @@ import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { school } from "@/data/school";
 import { ButtonLink } from "../ui/button";
-import { Photo } from "../ui/photo";
 import { HeroSceneLazy } from "./hero-scene-lazy";
 
-/** Words of the headline rise one by one; a gold line draws under "excellence". */
+/** Words of the headline rise one by one; a glowing gold line draws under "excellence". */
 const words: { t: string; em?: boolean; line?: boolean; shimmer?: boolean; br?: boolean }[] = [
   { t: "Rooted" },
   { t: "in" },
@@ -23,76 +22,73 @@ const facts = [
 ];
 
 /**
- * Full-bleed hero. Rendered on the server with compositor-only kinetic typography,
- * glassmorphic facts dock, and an interactive layered 3D sunrise scene on desktop.
+ * Full-bleed unified 3D hero.
+ * The real Vivekananda Rock Memorial & Thiruvalluvar Statue photo lives INSIDE
+ * the single 3D HeroScene stage so the rotating sunbeams, orbital rings, and
+ * parallax sky shine directly BEHIND the monuments with zero visual separation.
  */
 export function Hero() {
   return (
     <section className="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ocean-950 text-white">
-      <div aria-hidden className="parallax-hero absolute inset-x-0 -top-[16%] bottom-0 -z-10">
-        <Photo name="kanyakumari-sunrise" priority sizes="100vw" className="hero-zoom size-full object-[60%_55%]" />
+      {/* Unified full-bleed 3D stage + Vivekananda Rock Memorial & Thiruvalluvar Statue */}
+      <div aria-hidden className="absolute inset-0 -z-20">
+        <HeroSceneLazy />
       </div>
-      {/* Dark overlays keep the white text readable over the photo */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ocean-950/95 via-ocean-950/72 to-ocean-950/24" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ocean-950 via-ocean-950/32 to-ocean-950/54" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-ocean-950/35 sm:bg-transparent" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-bl from-royal-500/28 via-transparent to-transparent" />
+
+      {/* Directional scrims keep left typography crisp while keeping monuments open */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ocean-950/90 via-ocean-950/52 to-transparent" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ocean-950 via-ocean-950/24 to-ocean-950/42" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-ocean-950/25 sm:bg-transparent" />
 
       <div className="container-x relative flex flex-1 flex-col justify-end pt-28 pb-24 sm:pt-36 sm:pb-14">
-        <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="text-shadow-hero lg:col-span-7">
-            {/* Glassmorphic admissions status badge */}
-            <p className="rise glass-gold inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 font-sans text-[11px] font-semibold tracking-[0.2em] uppercase">
-              <span className="relative flex size-2">
-                <span className="animate-ping-soft absolute inline-flex size-full rounded-full bg-sunrise-300" />
-                <span className="relative inline-flex size-2 rounded-full bg-sunrise-400" />
-              </span>
-              <span className="hidden sm:inline">Kanyakumari Public School · </span>Admissions {school.admissionsYear}
-            </p>
+        <div className="text-shadow-hero max-w-3xl">
+          {/* Glassmorphic admissions status badge */}
+          <p className="rise glass-gold inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 font-sans text-[11px] font-semibold tracking-[0.2em] uppercase">
+            <span className="relative flex size-2">
+              <span className="animate-ping-soft absolute inline-flex size-full rounded-full bg-sunrise-300" />
+              <span className="relative inline-flex size-2 rounded-full bg-sunrise-400" />
+            </span>
+            <span className="hidden sm:inline">Kanyakumari Public School · </span>Admissions {school.admissionsYear}
+          </p>
 
-            <h1 className="mt-5 max-w-4xl text-[2.6rem] leading-[1.08] font-normal tracking-[-0.02em] text-white min-[400px]:text-[3rem] sm:mt-6 sm:text-7xl lg:text-[5.4rem] xl:text-[6rem]">
-              {words.map((w, i) => (
-                <React.Fragment key={w.t}>
-                  <span className="kinetic-word">
-                    <span style={{ animationDelay: `${0.14 + i * 0.11}s` }}>
-                      {w.em ? (
-                        <em
-                          className={`font-normal italic ${w.line ? "draw-line" : ""} ${w.shimmer ? "kinetic-shimmer" : ""}`}
-                          style={{ animationDelay: `${0.85 + i * 0.12}s` }}
-                        >
-                          {w.t}
-                        </em>
-                      ) : (
-                        w.t
-                      )}
-                    </span>
+          <h1 className="mt-5 max-w-4xl text-[2.6rem] leading-[1.08] font-medium tracking-[-0.02em] text-white min-[400px]:text-[3rem] sm:mt-6 sm:text-7xl lg:text-[5.25rem] xl:text-[6rem]">
+            {words.map((w, i) => (
+              <React.Fragment key={w.t}>
+                <span className="kinetic-word">
+                  <span style={{ animationDelay: `${0.14 + i * 0.11}s` }}>
+                    {w.em ? (
+                      <em
+                        className={`font-semibold italic ${w.line ? "draw-line" : ""} ${w.shimmer ? "kinetic-shimmer" : ""}`}
+                        style={{ animationDelay: `${0.85 + i * 0.12}s` }}
+                      >
+                        {w.t}
+                      </em>
+                    ) : (
+                      w.t
+                    )}
                   </span>
-                  {w.br ? <br /> : " "}
-                </React.Fragment>
-              ))}
-            </h1>
+                </span>
+                {w.br ? <br /> : " "}
+              </React.Fragment>
+            ))}
+          </h1>
 
-            <p className="rise rise-2 mt-6 max-w-xl text-base leading-relaxed text-white/90 sm:mt-7 sm:text-xl">
-              An English-medium ICSE and ISC school for boys and girls, from Nursery to Grade 12. Trusted by Kanyakumari&apos;s
-              families for more than four decades.
-            </p>
+          <p className="rise rise-2 mt-6 max-w-xl text-base leading-relaxed text-white/92 sm:mt-7 sm:text-xl">
+            An English-medium ICSE and ISC school for boys and girls, from Nursery to Grade 12. Trusted by Kanyakumari&apos;s
+            families for more than four decades.
+          </p>
 
-            <div className="rise rise-3 mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 sm:mt-9">
-              <ButtonLink href="/admissions#enquiry" size="lg" className="w-full justify-center min-[400px]:w-auto">
-                Book a Campus Visit <ArrowRight />
-              </ButtonLink>
-              <Link
-                href="/about"
-                className="group glass-dark inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-[15px] font-medium text-white transition-[background-color,border-color,transform] duration-300 hover:border-sunrise-300/60 hover:bg-white/15 active:scale-[0.97]"
-              >
-                <span>Discover our story</span>
-                <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="rise rise-2 hidden lg:col-span-5 lg:block lg:pl-6 xl:pl-10">
-            <HeroSceneLazy />
+          <div className="rise rise-3 mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 sm:mt-9">
+            <ButtonLink href="/admissions#enquiry" size="lg" className="w-full justify-center min-[400px]:w-auto">
+              Book a Campus Visit <ArrowRight />
+            </ButtonLink>
+            <Link
+              href="/about"
+              className="group glass-dark inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-[15px] font-medium text-white transition-[background-color,border-color,transform] duration-300 hover:border-sunrise-300/60 hover:bg-white/15 active:scale-[0.97]"
+            >
+              <span>Discover our story</span>
+              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
           </div>
         </div>
 
