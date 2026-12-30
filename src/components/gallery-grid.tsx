@@ -90,8 +90,8 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
                 <motion.div layoutId={`g-${g.id}`} className={cn("relative w-full", g.tall ? "aspect-[3/4]" : "aspect-square")}>
                   <Photo name={g.photo} sizes="(max-width:768px) 50vw, (max-width:1024px) 33vw, 25vw" className="size-full transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]" />
                 </motion.div>
-                <span className="absolute inset-0 bg-gradient-to-t from-ocean-950/75 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                <span className="absolute inset-x-4 bottom-4 flex translate-y-2 items-end justify-between gap-2 text-left text-white opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span className="absolute inset-0 bg-gradient-to-t from-ocean-950/75 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100" />
+                <span className="glass-dark absolute inset-x-2.5 bottom-2.5 flex translate-y-2 items-end justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-white opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
                   <span>
                     <span className="block text-[10px] font-semibold tracking-wider text-sunrise-300 uppercase">{g.category}</span>
                     <span className="block font-heading text-base">{g.title}</span>

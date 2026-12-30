@@ -79,24 +79,28 @@ export function Navbar() {
             </span>
           </Link>
 
-          <ul className="hidden items-center gap-1 xl:flex">
+          <ul className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2 py-1 backdrop-blur-md xl:flex">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "group relative px-3 py-2 text-[13.5px] font-medium transition-colors duration-300",
-                    isActive(item.href) ? "text-white" : "text-white/70 hover:text-white",
+                    "group relative inline-block rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors duration-300",
+                    isActive(item.href) ? "text-ocean-950" : "text-white/80 hover:text-white",
                   )}
                 >
-                  {item.label}
-                  <span
-                    className={cn(
-                      "absolute inset-x-3 -bottom-0.5 h-px origin-left bg-sunrise-400 transition-transform duration-500",
-                      isActive(item.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
-                    )}
-                  />
+                  {isActive(item.href) && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      className="absolute inset-0 -z-10 rounded-full bg-gradient-to-b from-sunrise-200 to-sunrise-400 shadow-[0_6px_18px_-6px_rgba(235,184,67,0.75)]"
+                      transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                    />
+                  )}
+                  <span className="relative">{item.label}</span>
+                  {!isActive(item.href) && (
+                    <span className="absolute inset-x-3.5 bottom-0.5 h-px origin-left scale-x-0 bg-sunrise-300 transition-transform duration-400 group-hover:scale-x-100" />
+                  )}
                 </Link>
               </li>
             ))}
