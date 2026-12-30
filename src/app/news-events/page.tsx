@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canon } from "@/lib/utils";
 import { PageHero } from "@/components/page-hero";
 import { NewsList } from "@/components/news-list";
 import { NoticeBoard } from "@/components/home/sections";
@@ -6,7 +7,7 @@ import { NoticeBoard } from "@/components/home/sections";
 export const metadata: Metadata = {
   title: "News & Events",
   description: "Latest notices, news and events at Kanyakumari Public School: Annual Day, Sports Day, celebrations and admissions 2027–28.",
-  alternates: { canonical: "/news-events" },
+  alternates: { canonical: canon("/news-events") },
 };
 
 export default function NewsPage() {

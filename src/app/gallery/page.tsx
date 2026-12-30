@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { canon } from "@/lib/utils";
 import { PageHero } from "@/components/page-hero";
 import { GalleryGrid } from "@/components/gallery-grid";
 
 export const metadata: Metadata = {
   title: "Gallery: Events, Sports, Annual Day & Campus",
   description: "Photos of Annual Day, Sports Day, celebrations and campus life at Kanyakumari Public School, Kanyakumari.",
-  alternates: { canonical: "/gallery" },
+  alternates: { canonical: canon("/gallery") },
 };
 
 export default function GalleryPage() {

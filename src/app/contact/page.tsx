@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canon } from "@/lib/utils";
 import { PageHero } from "@/components/page-hero";
 import { ContactBlock } from "@/components/contact-block";
 import { faqs } from "@/data/school";
@@ -8,7 +9,7 @@ import { Faq } from "@/components/faq";
 export const metadata: Metadata = {
   title: "Contact Us: Address, Phone & Map",
   description: "Contact Kanyakumari Public School, Karuniapuram, Kottaram East, Kanyakumari 629702. Phone 04652 270 287, mobile +91 97917 88851. Office hours Monday to Saturday, 8:30 AM to 5:30 PM.",
-  alternates: { canonical: "/contact" },
+  alternates: { canonical: canon("/contact") },
 };
 
 export default function ContactPage() {

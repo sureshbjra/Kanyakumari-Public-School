@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canon } from "@/lib/utils";
 import { CheckCircle2, Lightbulb } from "lucide-react";
 import { academics } from "@/data/school";
 import { PageHero } from "@/components/page-hero";
@@ -10,7 +11,7 @@ import { AcademicsPreview, AdmissionCTA } from "@/components/home/sections";
 export const metadata: Metadata = {
   title: "Academics: ICSE & ISC Curriculum, Nursery to Grade 12",
   description: "ICSE up to Grade 10 and ISC for Grades 11–12 (CISCE) at Kanyakumari Public School. Early years, primary, middle school and senior secondary in English medium.",
-  alternates: { canonical: "/academics" },
+  alternates: { canonical: canon("/academics") },
 };
 
 export default function AcademicsPage() {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canon } from "@/lib/utils";
 import { FileCheck2, GraduationCap, Phone } from "lucide-react";
 import { admissions, school, telHref } from "@/data/school";
 import { PageHero } from "@/components/page-hero";
@@ -11,7 +12,7 @@ import { EnquiryForm } from "@/components/enquiry-form";
 export const metadata: Metadata = {
   title: "Admissions 2027–28: How to Apply, Eligibility & Documents",
   description: "Admissions open 2027–28 at Kanyakumari Public School, ICSE & ISC, Nursery to Grade 12. Steps to apply, eligibility, documents and the online enquiry form.",
-  alternates: { canonical: "/admissions" },
+  alternates: { canonical: canon("/admissions") },
 };
 
 export default function AdmissionsPage() {

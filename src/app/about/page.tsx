@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canon } from "@/lib/utils";
 import { Compass, Eye, Quote, Target, Users } from "lucide-react";
 import { about, school } from "@/data/school";
 import { PageHero } from "@/components/page-hero";
@@ -11,7 +12,7 @@ import { Journey } from "@/components/home/journey";
 export const metadata: Metadata = {
   title: "About Us: History, Vision & Principal's Message",
   description: "The story of Kanyakumari Public School (Kaypeeyes) since 1980: our vision, mission, principal's message and management, in Kottaram East, Kanyakumari.",
-  alternates: { canonical: "/about" },
+  alternates: { canonical: canon("/about") },
 };
 
 export default function AboutPage() {

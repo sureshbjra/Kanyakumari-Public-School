@@ -8,13 +8,14 @@ import { ScrollProgress } from "@/components/scroll-progress";
 import { MobileActionBar } from "@/components/mobile-action-bar";
 import { SchoolJsonLd } from "@/components/json-ld";
 import { school } from "@/data/school";
+import { canon } from "@/lib/utils";
 
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const tamil = Noto_Sans_Tamil({ subsets: ["tamil"], weight: ["400", "600"], variable: "--font-noto-tamil", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(school.siteUrl),
+  metadataBase: new URL(new URL(school.siteUrl).origin),
   title: {
     default: "Kanyakumari Public School | ICSE & ISC School in Kanyakumari",
     template: "%s | Kanyakumari Public School",
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     "school admission Kanyakumari 2027",
     "Nagercoil ICSE school",
   ],
-  alternates: { canonical: "/" },
+  alternates: { canonical: canon("/") },
   openGraph: {
     type: "website",
     locale: "en_IN",

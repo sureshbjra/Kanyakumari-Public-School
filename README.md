@@ -10,7 +10,7 @@ Built with **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS 4**, **Fr
 npm install
 npm run dev        # http://localhost:3000
 npm run build      # production build
-npm start          # serve the production build
+npx serve out      # preview the static export
 ```
 
 Node.js 18.18 or newer (20+ recommended).
@@ -65,4 +65,9 @@ The form validates instantly and shows a success tick. There is no server yet: a
 
 ## Deploy
 
-Works on any Node.js host (Hostinger Node.js web app, Vercel, AWS). Build command `npm run build`, start command `npm start`.
+The site is a static export (`output: "export"`): `npm run build` writes plain HTML/CSS/JS to `out/`.
+
+- **GitHub Pages:** `.github/workflows/deploy-pages.yml` builds and deploys on every push to `main`, served at https://sureshbjra.github.io/Kanyakumari-Public-School/ (repo Settings > Pages > Source must be "GitHub Actions").
+- **Own domain later:** build without `NEXT_PUBLIC_BASE_PATH`, set `NEXT_PUBLIC_SITE_URL` to the domain, and upload `out/` to any static host.
+
+Preview the export locally with `npx serve out`.

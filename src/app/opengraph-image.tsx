@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 import { ImageResponse } from "next/og";
 
 export const alt = "Kanyakumari Public School: ICSE & ISC since 1980";

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canon } from "@/lib/utils";
 import { facilities } from "@/data/school";
 import { PageHero } from "@/components/page-hero";
 import { FacilityCards } from "@/components/facility-cards";
@@ -9,7 +10,7 @@ import { AdmissionCTA } from "@/components/home/sections";
 export const metadata: Metadata = {
   title: "Facilities: Classrooms, Labs, Library, Sports & Transport",
   description: "Classrooms, science and computer labs, library, sports, arts, transport and safety at Kanyakumari Public School, Kottaram East, Kanyakumari.",
-  alternates: { canonical: "/facilities" },
+  alternates: { canonical: canon("/facilities") },
 };
 
 export default function FacilitiesPage() {
