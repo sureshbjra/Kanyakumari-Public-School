@@ -21,9 +21,9 @@ export default function AcademicsPage() {
       <section className="bg-white py-24 sm:py-32">
         <div className="container-x">
           <SectionHeading eyebrow="School levels" title={<>Five stages, <span className="text-gradient-sun">one journey</span></>} />
-          <Stagger className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-ocean-100 bg-ocean-100 md:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="mt-16 grid overflow-hidden rounded-2xl border-t border-l border-ocean-100 md:grid-cols-2 lg:grid-cols-3">
             {academics.levels.map((l, i) => (
-              <StaggerItem key={l.id} className={`group p-8 transition-colors duration-500 sm:p-10 ${i === 4 ? "grain relative bg-ocean-950 text-white" : "bg-white hover:bg-ivory"}`}>
+              <StaggerItem key={l.id} className={`group border-r border-b border-ocean-100 p-8 transition-colors duration-500 sm:p-10 ${i === 4 ? "grain relative bg-ocean-950 text-white md:col-span-2" : "bg-white hover:bg-ivory"}`}>
                 <p className={`text-[11px] font-semibold tracking-[0.2em] uppercase ${i === 4 ? "text-sunrise-300" : "text-sunrise-600"}`}>{l.grades}</p>
                 <h3 className={`mt-3 text-[1.6rem] font-normal ${i === 4 ? "text-white" : ""}`}>
                   {l.label}

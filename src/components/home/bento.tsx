@@ -22,7 +22,7 @@ const icons: Record<BentoIcon, React.ElementType> = {
   safe: ShieldCheck,
 };
 
-const span = { lg: "md:col-span-2 md:row-span-2", md: "md:col-span-2", sm: "" };
+const span = { lg: "sm:col-span-2 md:row-span-2", md: "md:col-span-2", sm: "" };
 
 export function Bento() {
   return (
@@ -43,7 +43,7 @@ export function Bento() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-80px" }}
-          className="mt-14 grid auto-rows-[minmax(180px,auto)] grid-cols-1 gap-px overflow-hidden rounded-2xl border border-ocean-100 bg-ocean-100 sm:grid-cols-2 md:grid-cols-4"
+          className="mt-14 grid auto-rows-[minmax(180px,auto)] grid-cols-1 overflow-hidden rounded-2xl border-t border-l border-ocean-100 sm:grid-cols-2 md:grid-cols-4"
         >
           {whyChoose.map((item) => {
             const Icon = icons[item.icon];
@@ -53,7 +53,7 @@ export function Bento() {
                 key={item.title}
                 variants={fadeUp}
                 className={cn(
-                  "group relative overflow-hidden p-7 transition-colors duration-500",
+                  "group relative overflow-hidden border-r border-b border-ocean-100 p-7 transition-colors duration-500",
                   span[item.size],
                   big ? "grain flex flex-col justify-end bg-ocean-950 text-white" : "bg-white hover:bg-ivory",
                 )}

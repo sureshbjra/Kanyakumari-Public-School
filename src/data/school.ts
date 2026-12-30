@@ -158,7 +158,7 @@ export const whyChoose: { icon: BentoIcon; title: string; text: string; size: "l
     icon: "transport",
     title: "School transport",
     text: "Bus routes that bring children safely to campus and home again.",
-    size: "sm",
+    size: "md",
   },
   {
     icon: "safe",
