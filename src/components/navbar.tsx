@@ -86,7 +86,7 @@ export function Navbar() {
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "relative px-3 py-2 text-[13.5px] font-medium transition-colors duration-300",
+                    "group relative px-3 py-2 text-[13.5px] font-medium transition-colors duration-300",
                     isActive(item.href) ? "text-white" : "text-white/70 hover:text-white",
                   )}
                 >
@@ -94,7 +94,7 @@ export function Navbar() {
                   <span
                     className={cn(
                       "absolute inset-x-3 -bottom-0.5 h-px origin-left bg-sunrise-400 transition-transform duration-500",
-                      isActive(item.href) ? "scale-x-100" : "scale-x-0",
+                      isActive(item.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
                     )}
                   />
                 </Link>
@@ -125,57 +125,93 @@ export function Navbar() {
             className="fixed inset-0 z-[60] xl:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
+            exit={{ opacity: 0, transition: { duration: 0.3, delay: 0.1 } }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div role="dialog" aria-modal="true" aria-label="Menu" className="grain surface-royal absolute inset-0 flex flex-col overflow-y-auto px-6 pb-8 text-white">
-              <div className="flex h-16 items-center justify-between">
-                <span className="flex items-center gap-3 font-heading text-lg">
-                  <Crest className="size-9" /> Kanyakumari Public School
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  className="grid size-11 place-items-center rounded-full border border-white/25 transition hover:border-white"
-                  aria-label="Close menu"
-                >
-                  <X className="size-5" />
-                </button>
-              </div>
-              <motion.ul
-                className="mt-6 border-t border-white/10"
-                initial="closed"
-                animate="open"
-                variants={{ open: { transition: { staggerChildren: 0.05, delayChildren: 0.1 } }, closed: {} }}
-              >
-                {nav.map((item) => (
-                  <motion.li
-                    key={item.href}
-                    className="border-b border-white/10"
-                    variants={{ open: { opacity: 1, y: 0 }, closed: { opacity: 0, y: 12 } }}
+            <div role="dialog" aria-modal="true" aria-label="Menu" className="grain surface-royal absolute inset-0 overflow-y-auto text-white">
+              {/* Soft glow behind the links */}
+              <div aria-hidden className="pointer-events-none absolute -top-32 -right-24 hidden size-[28rem] md:block rounded-full bg-sunrise-400/20 blur-3xl" />
+              <div className="container-x relative flex min-h-full flex-col pb-8">
+                <div className="flex h-16 items-center justify-between sm:h-20">
+                  <span className="flex items-center gap-3 font-heading text-lg">
+                    <Crest className="size-9" /> <span className="hidden min-[400px]:inline">Kanyakumari Public School</span>
+                  </span>
+                  <motion.button
+                    type="button"
+                    onClick={() => setOpen(false)}
+                    initial={{ rotate: -90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
                     transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    className="grid size-11 place-items-center rounded-full border border-white/25 transition hover:border-sunrise-300 hover:text-sunrise-300"
+                    aria-label="Close menu"
                   >
-                    <Link
-                      href={item.href}
-                      aria-current={isActive(item.href) ? "page" : undefined}
-                      className={cn(
-                        "flex items-center justify-between py-4 font-heading text-2xl transition-colors",
-                        isActive(item.href) ? "text-sunrise-300" : "text-white/90 hover:text-white",
-                      )}
-                    >
-                      {item.label}
-                      <ArrowRight className="size-4 opacity-50" />
-                    </Link>
-                  </motion.li>
-                ))}
-              </motion.ul>
-              <div className="mt-auto space-y-4 pt-10">
-                <ButtonLink href="/admissions#enquiry" size="lg" className="w-full">
-                  Book a Campus Visit
-                </ButtonLink>
-                <a href={telHref(school.mobile)} className="flex items-center justify-center gap-2 text-sm text-white/70">
-                  <Phone className="size-4" /> {school.mobile}
-                </a>
+                    <X className="size-5" />
+                  </motion.button>
+                </div>
+
+                <div className="mt-6 grid flex-1 gap-10 md:mt-12 md:grid-cols-[1.4fr_1fr] md:gap-16">
+                  <motion.ul
+                    initial="closed"
+                    animate="open"
+                    exit="closed"
+                    variants={{
+                      open: { transition: { staggerChildren: 0.06, delayChildren: 0.12 } },
+                      closed: { transition: { staggerChildren: 0.03, staggerDirection: -1 } },
+                    }}
+                  >
+                    {nav.map((item, i) => (
+                      <li key={item.href} className="overflow-hidden">
+                        <motion.div
+                          variants={{ open: { y: 0, opacity: 1 }, closed: { y: "100%", opacity: 0 } }}
+                          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                        >
+                          <Link
+                            href={item.href}
+                            aria-current={isActive(item.href) ? "page" : undefined}
+                            className="group flex items-baseline gap-4 py-2.5 sm:py-3"
+                          >
+                            <span className="w-7 font-mono text-[11px] tracking-widest text-sunrise-300/80">{String(i + 1).padStart(2, "0")}</span>
+                            <span
+                              className={cn(
+                                "relative font-heading text-[2rem] leading-tight transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 sm:text-5xl",
+                                isActive(item.href) ? "text-sunrise-300 italic" : "text-white",
+                              )}
+                            >
+                              {item.label}
+                              <span
+                                aria-hidden
+                                className={cn(
+                                  "absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-sunrise-400 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                                  isActive(item.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
+                                )}
+                              />
+                            </span>
+                            <ArrowRight className="ml-auto size-5 -translate-x-2 text-sunrise-300 opacity-0 transition duration-500 group-hover:translate-x-0 group-hover:opacity-100" />
+                          </Link>
+                        </motion.div>
+                      </li>
+                    ))}
+                  </motion.ul>
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.6, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="flex flex-col gap-5 md:justify-end"
+                  >
+                    <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-6">
+                      <p className="eyebrow text-sunrise-300">Admissions {school.admissionsYear}</p>
+                      <p className="mt-3 font-heading text-2xl leading-snug">Nursery to Grade 12, ICSE and ISC.</p>
+                      <ButtonLink href="/admissions#enquiry" size="lg" className="mt-5 w-full">
+                        Book a Campus Visit <ArrowRight />
+                      </ButtonLink>
+                    </div>
+                    <a href={telHref(school.mobile)} className="flex min-h-11 items-center justify-center gap-2 text-sm text-white/80 transition hover:text-white md:justify-start">
+                      <Phone className="size-4 text-sunrise-300" /> {school.mobile}
+                    </a>
+                  </motion.div>
+                </div>
               </div>
             </div>
           </motion.div>

@@ -28,7 +28,7 @@ export function PageHero({
   return (
     <section className="grain surface-royal relative isolate overflow-hidden pt-32 pb-14 text-white sm:pt-44 sm:pb-24">
       {photo && (
-        <div aria-hidden className="absolute inset-0 -z-10">
+        <div aria-hidden className="parallax-hero absolute inset-x-0 -top-[16%] bottom-0 -z-10">
           <Photo name={photo} alt="" priority sizes="100vw" className="hero-zoom size-full opacity-60" />
         </div>
       )}

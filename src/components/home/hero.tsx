@@ -1,8 +1,15 @@
+import * as React from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { school } from "@/data/school";
 import { ButtonLink } from "../ui/button";
 import { Photo } from "../ui/photo";
+import { HeroSceneLazy } from "./hero-scene-lazy";
+
+/** Words of the headline rise one by one; a gold line draws under "excellence". */
+const words: { t: string; em?: boolean; line?: boolean; br?: boolean }[] = [
+  { t: "Rooted" }, { t: "in" }, { t: "excellence,", em: true, line: true, br: true }, { t: "since" }, { t: "1980.", em: true },
+];
 
 const facts = [
   { k: "Established", v: "1980" },
@@ -18,7 +25,7 @@ const facts = [
 export function Hero() {
   return (
     <section className="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ocean-950 text-white">
-      <div aria-hidden className="absolute inset-0 -z-10">
+      <div aria-hidden className="parallax-hero absolute inset-x-0 -top-[16%] bottom-0 -z-10">
         <Photo name="kanyakumari-sunrise" priority sizes="100vw" className="hero-zoom size-full object-[60%_55%]" />
       </div>
       {/* Dark overlays keep the white text readable over the photo */}
@@ -27,15 +34,30 @@ export function Hero() {
       <div aria-hidden className="absolute inset-0 -z-10 bg-ocean-950/35 sm:bg-transparent" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-bl from-royal-500/25 via-transparent to-transparent" />
 
-      <div className="container-x relative flex flex-1 flex-col justify-end pt-28 pb-24 text-shadow-hero sm:pt-36 sm:pb-14">
+      <div className="container-x relative flex flex-1 flex-col justify-end pt-28 pb-24 sm:pt-36 sm:pb-14">
+        <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="text-shadow-hero lg:col-span-7">
         <p className="eyebrow rise text-sunrise-300">
           <span className="hidden sm:inline">Kanyakumari Public School · </span>Admissions {school.admissionsYear}
         </p>
 
-        <h1 className="rise rise-1 mt-5 max-w-4xl text-[2.6rem] leading-[1.05] font-normal tracking-[-0.02em] text-white min-[400px]:text-[3rem] sm:mt-6 sm:text-7xl lg:text-[6.25rem]">
-          Rooted in <em className="font-normal italic">excellence,</em>
-          <br />
-          since <em className="font-normal italic">1980.</em>
+        <h1 className="mt-5 max-w-4xl text-[2.6rem] leading-[1.08] font-normal tracking-[-0.02em] text-white min-[400px]:text-[3rem] sm:mt-6 sm:text-7xl lg:text-[5.4rem] xl:text-[6rem]">
+          {words.map((w, i) => (
+            <React.Fragment key={w.t}>
+              <span className="kinetic-word">
+                <span style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
+                  {w.em ? (
+                    <em className={`font-normal italic ${w.line ? "draw-line" : ""}`} style={{ animationDelay: `${0.9 + i * 0.12}s` }}>
+                      {w.t}
+                    </em>
+                  ) : (
+                    w.t
+                  )}
+                </span>
+              </span>
+              {w.br ? <br /> : " "}
+            </React.Fragment>
+          ))}
         </h1>
 
         <p className="rise rise-2 mt-6 max-w-xl text-base leading-relaxed text-white/90 sm:mt-7 sm:text-xl">
@@ -55,7 +77,13 @@ export function Hero() {
           </Link>
         </div>
 
-        <dl className="rise rise-3 mt-10 grid grid-cols-2 border-t border-white/20 pt-4 sm:mt-20 sm:pt-6 lg:grid-cols-4">
+        </div>
+        <div className="rise rise-2 hidden lg:col-span-5 lg:block lg:pl-6 xl:pl-10">
+          <HeroSceneLazy />
+        </div>
+        </div>
+
+        <dl className="rise rise-3 mt-10 grid grid-cols-2 border-t border-white/20 pt-4 sm:mt-14 sm:rounded-2xl sm:border sm:border-white/15 sm:bg-ocean-950/45 sm:px-4 sm:pt-2 sm:pb-2 sm:shadow-[0_30px_60px_-30px_rgba(3,10,30,0.8)] md:backdrop-blur-md lg:grid-cols-4">
           {facts.map((f, i) => (
             <div key={f.k} className={`py-3 pr-4 ${i > 0 ? "lg:border-l lg:border-white/20 lg:pl-6" : ""} ${i % 2 === 1 ? "border-l border-white/20 pl-4 lg:pl-6" : ""}`}>
               <dt className="text-[10.5px] font-medium tracking-[0.2em] text-white/70 uppercase">{f.k}</dt>

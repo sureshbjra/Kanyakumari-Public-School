@@ -55,7 +55,7 @@ export function AboutSummary() {
       <div className="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
         <Reveal className="relative lg:col-span-6">
           <div className="overflow-hidden rounded-2xl">
-            <Photo name="classroom" sizes="(max-width:1024px) 100vw, 50vw" className="aspect-[4/5] w-full sm:aspect-[5/4] lg:aspect-[4/5]" />
+            <Photo name="classroom" sizes="(max-width:1024px) 100vw, 50vw" className="parallax-view aspect-[4/5] w-full sm:aspect-[5/4] lg:aspect-[4/5]" />
           </div>
           <div className="absolute -right-3 -bottom-10 hidden w-[42%] overflow-hidden rounded-xl border-[6px] border-ivory shadow-[0_24px_48px_-24px_rgba(11,21,40,0.45)] sm:block lg:-right-10">
             <Photo name="writing-practice" sizes="20vw" className="aspect-[4/5] w-full" />
