@@ -1,0 +1,54 @@
+name: Fetch stock photos
+
+# Downloads the free Unsplash photos listed in scripts/photos.json into
+# public/photos (resized and compressed as WebP by Unsplash's image CDN),
+# commits them, then starts the GitHub Pages deploy.
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/photos.json", ".github/workflows/fetch-photos.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: fetch-photos
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download photos
+        run: |
+          set -euo pipefail
+          mkdir -p public/photos
+          jq -c '.[]' scripts/photos.json | while read -r p; do
+            name=$(echo "$p" | jq -r .name)
+            cdn=$(echo "$p" | jq -r .cdn)
+            base="https://images.unsplash.com/${cdn}?ixlib=rb-4.1.0&fm=webp&fit=max&q=70"
+            curl -fsSL --retry 4 -o "public/photos/${name}.webp" "${base}&w=1600"
+            curl -fsSL --retry 4 -o "public/photos/${name}-sm.webp" "${base}&w=760"
+            echo "${name}: $(stat -c%s public/photos/${name}.webp) / $(stat -c%s public/photos/${name}-sm.webp) bytes"
+          done
+      - name: Commit photos
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/photos
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Add optimised stock photos (Unsplash License)"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Start the Pages deploy
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-pages.yml --ref main

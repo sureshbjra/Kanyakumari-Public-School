@@ -4,16 +4,9 @@ import * as React from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { CalendarDays } from "lucide-react";
 import { events, type EventCategory } from "@/data/school";
-import { GalleryArt } from "./gallery-art";
+import { Photo } from "./ui/photo";
 import { Tbc } from "./ui/tbc";
 import { cn } from "@/lib/utils";
-
-const sceneFor: Record<EventCategory, "stage" | "track" | "lab" | "building"> = {
-  "Annual Day": "stage",
-  Sports: "track",
-  Events: "lab",
-  Campus: "building",
-};
 
 export function NewsList() {
   const cats = ["All", ...Array.from(new Set(events.map((e) => e.category)))] as const;
@@ -44,7 +37,7 @@ export function NewsList() {
               className="group overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-ocean-100 transition-shadow hover:shadow-xl"
             >
               <div className="aspect-[16/9] overflow-hidden">
-                <GalleryArt scene={sceneFor[e.category]} className="size-full transition-transform duration-700 group-hover:scale-110" />
+                <Photo name={e.photo} sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw" className="size-full transition-transform duration-700 group-hover:scale-110" />
               </div>
               <div className="p-6">
                 <div className="flex items-center gap-2 text-xs font-semibold text-sunrise-600">

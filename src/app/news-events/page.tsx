@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function NewsPage() {
   return (
     <>
-      <PageHero crumb="News & Events" eyebrow="Stay updated" title="News, notices and events" highlight="events" text="What's coming up at school, and what our students have been busy with." />
+      <PageHero photo="yoga-drill" crumb="News & Events" eyebrow="Stay updated" title="News, notices and events" highlight="events" text="What's coming up at school, and what our students have been busy with." />
       <section className="py-20">
         <div className="container-x">
           <NewsList />

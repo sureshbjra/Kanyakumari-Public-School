@@ -4,6 +4,8 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { Waves } from "./waves";
+import { Photo } from "./ui/photo";
+import type { PhotoKey } from "@/data/photos";
 
 export function PageHero({
   eyebrow,
@@ -11,16 +13,30 @@ export function PageHero({
   highlight,
   text,
   crumb,
+  photo,
 }: {
   eyebrow: string;
   title: string;
   highlight?: string;
   text: string;
   crumb: string;
+  photo?: PhotoKey;
 }) {
   const words = title.split(" ");
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-ocean-950 via-ocean-900 to-ocean-700 pt-36 pb-28 text-white sm:pt-40">
+      {photo && (
+        <motion.div
+          aria-hidden
+          initial={{ opacity: 0, scale: 1.1 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0"
+        >
+          <Photo name={photo} alt="" priority sizes="100vw" className="size-full opacity-35" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ocean-950 via-ocean-950/80 to-ocean-900/40" />
+        </motion.div>
+      )}
       <div className="blob -top-10 left-1/4 size-80 bg-sunrise-500/30" />
       <div className="blob right-0 bottom-0 size-96 bg-ocean-400/30" />
       <motion.div

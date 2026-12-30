@@ -12,6 +12,7 @@ import { Reveal, Stagger, StaggerItem } from "../ui/reveal";
 import { ButtonLink } from "../ui/button";
 import { Tbc } from "../ui/tbc";
 import { GalleryGrid } from "../gallery-grid";
+import { Photo } from "../ui/photo";
 import { Waves } from "../waves";
 import { cn } from "@/lib/utils";
 
@@ -31,9 +32,17 @@ export function AboutSummary() {
     <section className="py-24">
       <div className="container-x grid items-center gap-12 lg:grid-cols-2">
         <Reveal className="relative">
-          <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-ocean-800 to-ocean-600 p-8 text-white sm:p-10">
+          <motion.div
+            whileHover={{ scale: 1.015 }}
+            transition={{ type: "spring", stiffness: 200, damping: 20 }}
+            className="relative overflow-hidden rounded-[2rem] shadow-[0_30px_60px_-30px_rgba(10,28,61,0.6)]"
+          >
+            <Photo name="classroom" sizes="(max-width:1024px) 100vw, 50vw" className="aspect-[16/10] w-full" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ocean-950/40 to-transparent" />
+          </motion.div>
+          <div className="relative mx-4 -mt-20 overflow-hidden rounded-[2rem] bg-gradient-to-br from-ocean-800/95 to-ocean-600/95 p-8 text-white shadow-xl backdrop-blur sm:mx-8 sm:p-10">
             <div className="blob -top-10 -right-10 size-56 bg-sunrise-400/40" />
-            <p className="relative font-heading text-7xl font-extrabold text-sunrise-300 sm:text-8xl">1980</p>
+            <p className="relative font-heading text-6xl font-extrabold text-sunrise-300 sm:text-7xl">1980</p>
             <p className="relative mt-2 text-lg text-ocean-100">The year our first classroom opened its doors in Kanyakumari.</p>
             <ul className="relative mt-8 space-y-3">
               {about.milestones.map((m, i) => (
@@ -113,11 +122,16 @@ export function AcademicsPreview() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.3 }}
-              className="glass mt-5 grid gap-6 rounded-[1.75rem] p-7 sm:grid-cols-[auto_1fr] sm:p-9"
+              className="glass mt-5 grid items-center gap-6 rounded-[1.75rem] p-5 sm:grid-cols-[minmax(0,15rem)_1fr] sm:p-7"
             >
-              <div className="grid size-20 place-items-center rounded-3xl bg-gradient-to-br from-sunrise-400 to-sunrise-600 text-white shadow-lg">
-                <BookOpen className="size-9" />
-              </div>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.94, rotate: -2 }}
+                animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                transition={{ duration: 0.4 }}
+                className="overflow-hidden rounded-2xl shadow-lg"
+              >
+                <Photo name={level.photo} sizes="(max-width:640px) 100vw, 240px" className="aspect-[4/3] w-full sm:aspect-[4/5]" />
+              </motion.div>
               <div>
                 <h3 className="text-2xl font-bold">
                   {level.label} <span className="text-base font-medium text-slate-500">· {level.grades}</span>
@@ -155,15 +169,24 @@ export function FacilitiesPreview() {
             const Icon = facilityIcons[f.icon];
             return (
               <StaggerItem key={f.title}>
-                <motion.div whileHover={{ y: -6, rotateX: 4, rotateY: -4 }} transition={{ type: "spring", stiffness: 260, damping: 20 }} className="group h-full rounded-3xl bg-white p-6 ring-1 ring-ocean-100 transition-shadow [transform-style:preserve-3d] hover:shadow-[0_24px_50px_-24px_rgba(19,69,155,0.5)]">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-ocean-50 text-ocean-700 transition-colors group-hover:bg-ocean-700 group-hover:text-white">
-                    <Icon className="size-6" />
-                  </span>
-                  <h3 className="mt-4 text-lg font-bold">
-                    {f.title}
-                    <Tbc show={f.tbc} />
-                  </h3>
-                  <p className="mt-1.5 text-sm text-slate-600">{f.text}</p>
+                <motion.div whileHover={{ y: -6, rotateX: 4, rotateY: -4 }} transition={{ type: "spring", stiffness: 260, damping: 20 }} className="group h-full overflow-hidden rounded-3xl bg-white ring-1 ring-ocean-100 transition-shadow [transform-style:preserve-3d] hover:shadow-[0_24px_50px_-24px_rgba(19,69,155,0.5)]">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-ocean-700 to-ocean-500">
+                    {f.photo ? (
+                      <Photo name={f.photo} sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 25vw" className="size-full transition-transform duration-700 group-hover:scale-110" />
+                    ) : (
+                      <Icon aria-hidden className="absolute inset-0 m-auto size-16 text-white/40" />
+                    )}
+                    <span className="absolute bottom-3 left-3 grid size-10 place-items-center rounded-xl bg-white/90 text-ocean-700 shadow backdrop-blur transition-colors group-hover:bg-ocean-700 group-hover:text-white">
+                      <Icon className="size-5" />
+                    </span>
+                  </div>
+                  <div className="p-5">
+                    <h3 className="text-lg font-bold">
+                      {f.title}
+                      <Tbc show={f.tbc} />
+                    </h3>
+                    <p className="mt-1.5 text-sm text-slate-600">{f.text}</p>
+                  </div>
                 </motion.div>
               </StaggerItem>
             );
@@ -187,11 +210,14 @@ export function EventsAndGallery() {
         <Stagger className="mt-12 grid gap-4 md:grid-cols-3">
           {events.slice(0, 3).map((e) => (
             <StaggerItem key={e.title}>
-              <article className="group flex h-full gap-4 rounded-3xl bg-white p-5 ring-1 ring-ocean-100 transition hover:-translate-y-1 hover:shadow-lg">
-                <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-sunrise-100 text-sunrise-700">
-                  <CalendarDays className="size-6" />
-                </span>
-                <div>
+              <article className="group h-full overflow-hidden rounded-3xl bg-white ring-1 ring-ocean-100 transition hover:-translate-y-1 hover:shadow-lg">
+                <div className="relative aspect-[16/9] overflow-hidden">
+                  <Photo name={e.photo} sizes="(max-width:768px) 100vw, 33vw" className="size-full transition-transform duration-700 group-hover:scale-110" />
+                  <span className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ocean-800 shadow backdrop-blur">
+                    <CalendarDays className="size-3.5" /> {e.date}
+                  </span>
+                </div>
+                <div className="p-5">
                   <p className="text-xs font-semibold text-sunrise-600 uppercase">{e.category}</p>
                   <h3 className="mt-0.5 font-bold">
                     {e.title}

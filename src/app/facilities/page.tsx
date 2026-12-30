@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function FacilitiesPage() {
   return (
     <>
-      <PageHero crumb="Facilities" eyebrow="Our campus" title="A campus made for curious minds" highlight="curious" text="Bright classrooms, labs, a library, sports and safe transport, all in one caring campus by the sea." />
+      <PageHero photo="computer-lab" crumb="Facilities" eyebrow="Our campus" title="A campus made for curious minds" highlight="curious" text="Bright classrooms, labs, a library, sports and safe transport, all in one caring campus by the sea." />
       <section className="py-24">
         <div className="container-x">
           <FacilityCards items={facilities} />

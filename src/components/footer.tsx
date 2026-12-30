@@ -89,6 +89,7 @@ export function Footer() {
       </div>
       <div className="container-x relative mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-ocean-300 sm:flex-row">
         <p>© {year} {school.name}, Kanyakumari. All rights reserved.</p>
+        <p>Representative photos from Unsplash.</p>
         <p lang="ta" className="font-tamil">கல்வியே அழியாச் செல்வம்</p>
       </div>
     </footer>

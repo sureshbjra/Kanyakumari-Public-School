@@ -5,17 +5,20 @@ import { GalleryGrid } from "@/components/gallery-grid";
 
 export const metadata: Metadata = {
   title: "Gallery: Events, Sports, Annual Day & Campus",
-  description: "Photos of Annual Day, Sports Day, celebrations and campus life at Kanyakumari Public School, Kanyakumari.",
+  description: "Annual Day, Sports Day, celebrations and everyday school life: the gallery of Kanyakumari Public School, Kanyakumari.",
   alternates: { canonical: canon("/gallery") },
 };
 
 export default function GalleryPage() {
   return (
     <>
-      <PageHero crumb="Gallery" eyebrow="Moments" title="Moments we treasure" highlight="treasure" text="Annual Day, Sports Day, celebrations and everyday life on our campus. Tap any picture to open it." />
+      <PageHero photo="dance-stage" crumb="Gallery" eyebrow="Moments" title="Moments we treasure" highlight="treasure" text="Annual Day, Sports Day, celebrations and everyday school life. Tap any picture to open it." />
       <section className="py-20">
         <div className="container-x">
           <GalleryGrid />
+          <p className="mt-10 text-center text-sm text-slate-500">
+            Representative photos of school life in India, from Unsplash.
+          </p>
         </div>
       </section>
     </>

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageHero crumb="About" eyebrow="Since 1980" title="Our story, our promise" highlight="promise" text="Over four decades of educating Kanyakumari's children with care, discipline and joy." />
+      <PageHero photo="classroom" crumb="About" eyebrow="Since 1980" title="Our story, our promise" highlight="promise" text="Over four decades of educating Kanyakumari's children with care, discipline and joy." />
 
       <section className="py-24">
         <div className="container-x grid gap-12 lg:grid-cols-[1.2fr_1fr]">

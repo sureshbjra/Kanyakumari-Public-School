@@ -1,11 +1,10 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { gallery, type EventCategory } from "@/data/school";
-import { GalleryArt } from "./gallery-art";
+import { Photo } from "./ui/photo";
 import { cn } from "@/lib/utils";
 
 const filters: ("All" | EventCategory)[] = ["All", "Events", "Sports", "Annual Day", "Campus"];
@@ -89,11 +88,7 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
                 aria-label={`Open ${g.title}`}
               >
                 <motion.div layoutId={`g-${g.id}`} className={cn("relative w-full", g.tall ? "aspect-[3/4]" : "aspect-square")}>
-                  {g.image ? (
-                    <Image src={g.image} alt={g.title} fill sizes="(max-width:768px) 50vw, 25vw" className="object-cover" />
-                  ) : (
-                    <GalleryArt scene={g.scene} className="size-full transition-transform duration-700 group-hover:scale-110" />
-                  )}
+                  <Photo name={g.photo} sizes="(max-width:768px) 50vw, (max-width:1024px) 33vw, 25vw" className="size-full transition-transform duration-700 group-hover:scale-110" />
                 </motion.div>
                 <span className="absolute inset-0 bg-gradient-to-t from-ocean-950/80 via-transparent to-transparent opacity-70 transition-opacity group-hover:opacity-100" />
                 <span className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2 text-left text-white">
@@ -123,7 +118,7 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
           >
             <motion.div
               layoutId={`g-${current.id}`}
-              className="relative aspect-square w-full max-w-2xl overflow-hidden rounded-3xl shadow-2xl"
+              className="relative w-full max-w-4xl overflow-hidden rounded-3xl bg-ocean-950 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
               drag="x"
               dragConstraints={{ left: 0, right: 0 }}
@@ -132,15 +127,11 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
                 if (info.offset.x > 80) go(-1);
               }}
             >
-              {current.image ? (
-                <Image src={current.image} alt={current.title} fill sizes="90vw" className="object-cover" />
-              ) : (
-                <GalleryArt scene={current.scene} className="size-full" />
-              )}
+              <Photo name={current.photo} sizes="90vw" className="max-h-[80vh] w-full object-contain" />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5 text-white">
                 <p className="text-xs font-semibold tracking-wider text-sunrise-300 uppercase">{current.category}</p>
                 <p className="font-heading text-xl font-bold">{current.title}</p>
-                {!current.image && <p className="mt-1 text-xs text-white/70">Illustration. Real photo to be added.</p>}
+                <p className="mt-1 text-xs text-white/70">Representative photo</p>
               </div>
             </motion.div>
             <button onClick={() => setActive(null)} className="absolute top-5 right-5 grid size-11 place-items-center rounded-full bg-white/15 text-white hover:bg-white/25" aria-label="Close">

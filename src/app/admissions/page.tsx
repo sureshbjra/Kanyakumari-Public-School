@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function AdmissionsPage() {
   return (
     <>
-      <PageHero crumb="Admissions" eyebrow={`Admissions open ${school.admissionsYear}`} title="Begin your child's journey with us" highlight="journey" text="Five simple steps from your first enquiry to your child's first day at Kanyakumari Public School." />
+      <PageHero photo="students-waving" crumb="Admissions" eyebrow={`Admissions open ${school.admissionsYear}`} title="Begin your child's journey with us" highlight="journey" text="Five simple steps from your first enquiry to your child's first day at Kanyakumari Public School." />
 
       <section className="py-24">
         <div className="container-x">

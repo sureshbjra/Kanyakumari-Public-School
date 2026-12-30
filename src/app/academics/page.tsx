@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function AcademicsPage() {
   return (
     <>
-      <PageHero crumb="Academics" eyebrow="CISCE · English medium" title="Learning that lasts a lifetime" highlight="lifetime" text={academics.intro} />
+      <PageHero photo="blackboard" crumb="Academics" eyebrow="CISCE · English medium" title="Learning that lasts a lifetime" highlight="lifetime" text={academics.intro} />
 
       <section className="py-24">
         <div className="container-x">

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHero crumb="Contact" eyebrow="Get in touch" title="Come and see us by the sea" highlight="sea" text="Call, write or visit us in Kottaram East. We are happy to show you around." />
+      <PageHero photo="kanyakumari-sunrise" crumb="Contact" eyebrow="Get in touch" title="Come and see us by the sea" highlight="sea" text="Call, write or visit us in Kottaram East. We are happy to show you around." />
       <ContactBlock heading={false} />
       <section className="pb-10">
         <div className="container-x">

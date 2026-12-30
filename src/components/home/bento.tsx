@@ -8,6 +8,7 @@ import { whyChoose, type BentoIcon } from "@/data/school";
 import { SectionHeading } from "../ui/section-heading";
 import { fadeUp, stagger } from "../ui/reveal";
 import { cn } from "@/lib/utils";
+import { Photo } from "../ui/photo";
 
 const icons: Record<BentoIcon, React.ElementType> = {
   trust: Award,
@@ -58,6 +59,12 @@ export function Bento() {
                       : "bg-white ring-ocean-100 hover:shadow-[0_24px_50px_-22px_rgba(38,114,224,0.45)]",
                 )}
               >
+                {big && (
+                  <>
+                    <Photo name="students-waving" alt="" sizes="(max-width:768px) 100vw, 50vw" className="absolute inset-0 size-full opacity-45 transition-transform duration-1000 group-hover:scale-105" />
+                    <div aria-hidden className="absolute inset-0 bg-gradient-to-br from-ocean-950/95 via-ocean-900/70 to-ocean-800/20" />
+                  </>
+                )}
                 <div
                   aria-hidden
                   className={cn(

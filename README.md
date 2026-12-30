@@ -51,7 +51,28 @@ Items marked `tbc: true` or `// [TO CONFIRM]` came from listing sites or are dra
 
 ### Photos
 
-The gallery and event cards use original illustrations as placeholders. To use real photos, put them in `public/gallery/` and set `image: "/gallery/your-photo.jpg"` on each gallery item.
+The site uses free stock photos of school life in India from Unsplash ([Unsplash License](https://unsplash.com/license): free for commercial use, no permission needed). **They are representative photos, not photos of Kanyakumari Public School**, so captions stay generic.
+
+- The photo list is `scripts/photos.json`. The workflow `.github/workflows/fetch-photos.yml` downloads each one as WebP (`name.webp` ~1600px wide and `name-sm.webp` ~760px) into `public/photos/`, commits them and starts the Pages deploy. It runs when `scripts/photos.json` changes, or from the Actions tab.
+- Alt text and sizes are in `src/data/photos.ts`. Pages pick photos by name in `src/data/school.ts` (`photo:` on academics levels, facilities, events and gallery items).
+- To use the school's own photos: save them over the files in `public/photos/` with the same names (WebP or JPG renamed paths), or add new names to `src/data/photos.ts`.
+
+| Name | Source |
+| --- | --- |
+| `kanyakumari-sunrise` | https://unsplash.com/photos/dtMxmra_jao |
+| `students-waving` | https://unsplash.com/photos/j9jZSqfH5YI |
+| `classroom` | https://unsplash.com/photos/I4lLt9g8i3k |
+| `writing-practice` | https://unsplash.com/photos/TcKmus54ij0 |
+| `blackboard` | https://unsplash.com/photos/NsPDiPFTp4c |
+| `science-lab` | https://unsplash.com/photos/v7ZYNP7X0a0 |
+| `computer-lab` | https://unsplash.com/photos/ereEoYDIl20 |
+| `library` | https://unsplash.com/photos/YhfxJpa_Ch0 |
+| `cricket` | https://unsplash.com/photos/gywHscPZwMM |
+| `yoga-drill` | https://unsplash.com/photos/utyOEK4GwDM |
+| `medals` | https://unsplash.com/photos/GAXi5NV-QE4 |
+| `dance-stage` | https://unsplash.com/photos/r8QbBMYPu_o |
+| `classical-dancer` | https://unsplash.com/photos/C0jaPl8LwNY |
+| `hands-on-craft` | https://unsplash.com/photos/XXO80UT3yfc |
 
 ### Enquiry form
 

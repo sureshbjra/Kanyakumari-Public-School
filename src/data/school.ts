@@ -1,3 +1,4 @@
+import type { PhotoKey } from "./photos";
 /**
  * ─────────────────────────────────────────────────────────────────────────────
  *  Kanyakumari Public School — ALL SITE CONTENT LIVES IN THIS ONE FILE
@@ -185,6 +186,7 @@ export const academics = {
   levels: [
     {
       id: "early",
+      photo: "hands-on-craft" as PhotoKey,
       label: "Early Years",
       grades: "Nursery, LKG, UKG",
       points: [
@@ -195,6 +197,7 @@ export const academics = {
     },
     {
       id: "primary",
+      photo: "writing-practice" as PhotoKey,
       label: "Primary",
       grades: "Grades 1 to 5",
       points: [
@@ -205,6 +208,7 @@ export const academics = {
     },
     {
       id: "middle",
+      photo: "blackboard" as PhotoKey,
       label: "Middle School",
       grades: "Grades 6 to 8",
       points: [
@@ -215,6 +219,7 @@ export const academics = {
     },
     {
       id: "icse",
+      photo: "computer-lab" as PhotoKey,
       label: "ICSE",
       grades: "Grades 9 and 10",
       points: [
@@ -225,6 +230,7 @@ export const academics = {
     },
     {
       id: "isc",
+      photo: "classroom" as PhotoKey,
       label: "ISC",
       grades: "Grades 11 and 12",
       points: [
@@ -246,15 +252,15 @@ export const academics = {
 /* ── Facilities ────────────────────────────────────────────────────────── */
 export type FacilityIcon = "class" | "lab" | "computer" | "library" | "sports" | "transport" | "safety" | "arts";
 
-export const facilities: { icon: FacilityIcon; title: string; text: string; tbc?: boolean }[] = [
-  { icon: "class", title: "Bright classrooms", text: "Airy, well-lit classrooms designed for focused, comfortable learning." },
-  { icon: "lab", title: "Science laboratories", text: "Physics, Chemistry and Biology labs for practical work.", tbc: true },
-  { icon: "computer", title: "Computer lab", text: "Computer studies from the primary years, with guided practice." , tbc: true },
-  { icon: "library", title: "Library", text: "A quiet reading room with books, reference material and magazines." },
-  { icon: "sports", title: "Sports & playground", text: "Open space for games, athletics, drills and sports day." },
-  { icon: "arts", title: "Music, dance & art", text: "Room for creative expression, practice and stage programmes." },
+export const facilities: { icon: FacilityIcon; title: string; text: string; tbc?: boolean; photo?: PhotoKey }[] = [
+  { icon: "class", photo: "classroom", title: "Bright classrooms", text: "Airy, well-lit classrooms designed for focused, comfortable learning." },
+  { icon: "lab", photo: "science-lab", title: "Science laboratories", text: "Physics, Chemistry and Biology labs for practical work.", tbc: true },
+  { icon: "computer", photo: "computer-lab", title: "Computer lab", text: "Computer studies from the primary years, with guided practice." , tbc: true },
+  { icon: "library", photo: "library", title: "Library", text: "A quiet reading room with books, reference material and magazines." },
+  { icon: "sports", photo: "cricket", title: "Sports & playground", text: "Open space for games, athletics, drills and sports day." },
+  { icon: "arts", photo: "classical-dancer", title: "Music, dance & art", text: "Room for creative expression, practice and stage programmes." },
   { icon: "transport", title: "Transport", text: "School buses covering routes around Kanyakumari.", tbc: true },
-  { icon: "safety", title: "Safety & care", text: "Supervised campus, first-aid support and clear pick-up routines.", tbc: true },
+  { icon: "safety", photo: "students-waving", title: "Safety & care", text: "Supervised campus, first-aid support and clear pick-up routines.", tbc: true },
 ];
 
 /* ── Admissions ────────────────────────────────────────────────────────── */
@@ -327,39 +333,41 @@ export const notices: { title: string; date: string; tag: string; tbc?: boolean 
 
 export type EventCategory = "Events" | "Sports" | "Annual Day" | "Campus";
 
-export const events: { title: string; date: string; category: EventCategory; text: string; tbc?: boolean }[] = [
-  { title: "Annual Day celebration", date: "Date to be announced", category: "Annual Day", text: "Our students take the stage with music, dance and drama for families and guests.", tbc: true },
-  { title: "Sports Day", date: "Date to be announced", category: "Sports", text: "Track events, house competitions, drills and prize distribution.", tbc: true },
-  { title: "Science exhibition", date: "Date to be announced", category: "Events", text: "Young scientists show their models and experiments.", tbc: true },
-  { title: "Independence Day", date: "15 August", category: "Events", text: "Flag hoisting, patriotic songs and speeches on campus." },
-  { title: "Republic Day", date: "26 January", category: "Events", text: "Flag hoisting and a special assembly." },
-  { title: "Children's Day", date: "14 November", category: "Campus", text: "A day of fun and special programmes by our teachers." },
+export const events: { title: string; date: string; category: EventCategory; text: string; tbc?: boolean; photo: PhotoKey }[] = [
+  { title: "Annual Day celebration", photo: "dance-stage", date: "Date to be announced", category: "Annual Day", text: "Our students take the stage with music, dance and drama for families and guests.", tbc: true },
+  { title: "Sports Day", photo: "yoga-drill", date: "Date to be announced", category: "Sports", text: "Track events, house competitions, drills and prize distribution.", tbc: true },
+  { title: "Science exhibition", photo: "science-lab", date: "Date to be announced", category: "Events", text: "Young scientists show their models and experiments.", tbc: true },
+  { title: "Independence Day", photo: "students-waving", date: "15 August", category: "Events", text: "Flag hoisting, patriotic songs and speeches on campus." },
+  { title: "Republic Day", photo: "medals", date: "26 January", category: "Events", text: "Flag hoisting and a special assembly." },
+  { title: "Children's Day", photo: "hands-on-craft", date: "14 November", category: "Campus", text: "A day of fun and special programmes by our teachers." },
 ];
 
 /* ── Gallery ───────────────────────────────────────────────────────────── */
-// Illustrated placeholders. Replace "image" with real photo paths in /public/gallery. [TO CONFIRM]
+// Representative stock photos (Unsplash License), not photos of this school.
+// Replace with the school's own photos when available. [TO CONFIRM]
 export type GalleryItem = {
   id: number;
   title: string;
   category: EventCategory;
-  scene: "stage" | "track" | "lab" | "building" | "sea" | "books" | "flag" | "trophy" | "art" | "bus";
+  photo: PhotoKey;
   tall?: boolean;
-  image?: string;
 };
 
 export const gallery: GalleryItem[] = [
-  { id: 1, title: "Annual Day on stage", category: "Annual Day", scene: "stage", tall: true },
-  { id: 2, title: "Sports Day relay", category: "Sports", scene: "track" },
-  { id: 3, title: "Science lab practicals", category: "Events", scene: "lab" },
-  { id: 4, title: "Our campus", category: "Campus", scene: "building", tall: true },
-  { id: 5, title: "Sunrise at Kanyakumari", category: "Campus", scene: "sea" },
-  { id: 6, title: "Library hour", category: "Campus", scene: "books" },
-  { id: 7, title: "Independence Day", category: "Events", scene: "flag", tall: true },
-  { id: 8, title: "Prize distribution", category: "Annual Day", scene: "trophy" },
-  { id: 9, title: "Art & craft", category: "Events", scene: "art" },
-  { id: 10, title: "School transport", category: "Campus", scene: "bus" },
-  { id: 11, title: "Champions of the year", category: "Sports", scene: "trophy", tall: true },
-  { id: 12, title: "Cultural programme", category: "Annual Day", scene: "stage" },
+  { id: 1, title: "On stage", category: "Annual Day", photo: "dance-stage" },
+  { id: 2, title: "Friends at school", category: "Campus", photo: "students-waving", tall: true },
+  { id: 3, title: "Science in action", category: "Events", photo: "science-lab" },
+  { id: 4, title: "Morning yoga and drill", category: "Sports", photo: "yoga-drill" },
+  { id: 5, title: "Classical dance", category: "Annual Day", photo: "classical-dancer", tall: true },
+  { id: 6, title: "Sunrise at Kanyakumari", category: "Campus", photo: "kanyakumari-sunrise" },
+  { id: 7, title: "Medal winners", category: "Sports", photo: "medals" },
+  { id: 8, title: "At the blackboard", category: "Campus", photo: "blackboard", tall: true },
+  { id: 9, title: "Computer class", category: "Events", photo: "computer-lab" },
+  { id: 10, title: "Cricket after class", category: "Sports", photo: "cricket" },
+  { id: 11, title: "Quiet reading time", category: "Campus", photo: "library", tall: true },
+  { id: 12, title: "Hands-on learning", category: "Events", photo: "hands-on-craft" },
+  { id: 13, title: "In the classroom", category: "Campus", photo: "classroom" },
+  { id: 14, title: "Writing practice", category: "Campus", photo: "writing-practice" },
 ];
 
 /* ── Testimonials ──────────────────────────────────────────────────────── */
