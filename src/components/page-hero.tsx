@@ -33,7 +33,7 @@ export function PageHero({
   const words = title.split(" ");
 
   return (
-    <section className="grain relative isolate overflow-hidden bg-ocean-950 pt-40 pb-20 text-white sm:pt-48 sm:pb-28">
+    <section className="grain surface-royal relative isolate overflow-hidden pt-40 pb-20 text-white sm:pt-48 sm:pb-28">
       {photo && (
         <motion.div aria-hidden style={reduce ? undefined : { y: photoY }} className="absolute inset-0 -z-10">
           <motion.div
@@ -42,12 +42,15 @@ export function PageHero({
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 2.2, ease }}
           >
-            <Photo name={photo} alt="" priority sizes="100vw" className="size-full opacity-45" />
+            <Photo name={photo} alt="" priority sizes="100vw" className="size-full opacity-70" />
           </motion.div>
         </motion.div>
       )}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ocean-950 via-ocean-950/80 to-ocean-950/30" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ocean-950/95 via-[#10265e]/80 to-royal-500/30" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-ocean-950/80 to-transparent" />
+      <div aria-hidden className="absolute -top-40 right-[-8%] -z-10 size-[560px] rounded-full bg-royal-400/30 blur-[120px]" />
+      <div aria-hidden className="absolute -bottom-32 left-[-6%] -z-10 size-[420px] rounded-full bg-sunrise-400/15 blur-[110px]" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-sunrise-500 via-sunrise-300 to-sunrise-500" />
 
       <div className="container-x relative">
         <motion.nav
@@ -73,7 +76,7 @@ export function PageHero({
           {words.map((w, i) => (
             <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
               <motion.span
-                className={`mr-[0.22em] inline-block ${w === highlight ? "text-sunrise-300 italic" : ""}`}
+                className={`mr-[0.22em] inline-block ${w === highlight ? "text-gradient-sun" : ""}`}
                 initial={reduce ? false : { y: "105%" }}
                 animate={{ y: 0 }}
                 transition={{ delay: 0.15 + i * 0.06, duration: 1, ease }}
@@ -87,13 +90,13 @@ export function PageHero({
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.45 + words.length * 0.04, duration: 0.9, ease }}
-          className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg"
+          className="mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg"
         >
           {text}
         </motion.p>
       </div>
       <div aria-hidden className="container-x relative mt-14 sm:mt-20">
-        <div className="h-px bg-gradient-to-r from-sunrise-400/70 via-white/15 to-transparent" />
+        <div className="h-px bg-gradient-to-r from-sunrise-400 via-white/20 to-transparent" />
       </div>
     </section>
   );

@@ -20,7 +20,7 @@ export function FacilityCards({ items }: { items: typeof F }) {
             transition={{ duration: 0.9, delay: (i % 2) * 0.12, ease: [0.22, 1, 0.36, 1] }}
             className={`group ${i % 2 === 1 ? "md:mt-20" : ""}`}
           >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-ocean-950">
+            <div className="lift relative aspect-[4/3] overflow-hidden rounded-2xl bg-ocean-950">
               {f.photo ? (
                 <Photo name={f.photo} sizes="(max-width:768px) 100vw, 45vw" className="size-full transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]" />
               ) : (

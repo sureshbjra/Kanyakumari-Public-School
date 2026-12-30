@@ -292,9 +292,10 @@ export function NoticeBoard() {
 /* ── Admissions call to action: full-bleed photo ─────────────────────────── */
 export function AdmissionCTA() {
   return (
-    <section className="grain relative isolate overflow-hidden bg-ocean-950 py-28 text-white sm:py-36">
-      <Photo name="students-waving" alt="" sizes="100vw" className="absolute inset-0 -z-10 size-full opacity-35" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ocean-950 via-ocean-950/85 to-ocean-950/40" />
+    <section className="grain surface-royal relative isolate overflow-hidden py-28 text-white sm:py-36">
+      <Photo name="students-waving" alt="" sizes="100vw" className="absolute inset-0 -z-10 size-full opacity-55" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ocean-950/95 via-[#10265e]/80 to-royal-500/30" />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-sunrise-500 via-sunrise-300 to-sunrise-500" />
       <div className="container-x">
         <Reveal className="max-w-2xl">
           <p className="eyebrow text-sunrise-300">Admissions {school.admissionsYear}</p>

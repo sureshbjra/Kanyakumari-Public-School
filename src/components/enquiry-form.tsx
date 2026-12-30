@@ -75,7 +75,7 @@ export function EnquiryForm({ className }: { className?: string }) {
   );
 
   return (
-    <div id="enquiry" className={cn("relative scroll-mt-28 overflow-hidden rounded-2xl border border-ocean-100 bg-ivory p-6 sm:p-10", className)}>
+    <div id="enquiry" className={cn("relative scroll-mt-28 overflow-hidden rounded-2xl border border-ocean-100 bg-white p-6 shadow-[0_30px_80px_-30px_rgba(16,38,94,0.35)] sm:p-10", className)}>
       <AnimatePresence mode="wait">
         {state !== "done" ? (
           <motion.form key="form" onSubmit={onSubmit} noValidate exit={{ opacity: 0, y: -10 }} className="space-y-4">

@@ -35,7 +35,7 @@ export function NewsList() {
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="group"
             >
-              <div className="aspect-[4/3] overflow-hidden rounded-2xl">
+              <div className="lift aspect-[4/3] overflow-hidden rounded-2xl">
                 <Photo name={e.photo} sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw" className="size-full transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]" />
               </div>
               <div className="pt-6">

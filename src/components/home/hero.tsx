@@ -55,6 +55,7 @@ export function Hero() {
       </motion.div>
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ocean-950/90 via-ocean-950/55 to-ocean-950/10" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ocean-950 via-ocean-950/20 to-ocean-950/50" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-bl from-royal-500/30 via-transparent to-transparent" />
 
       <motion.div
         style={reduce ? undefined : { y: textY, opacity: textOpacity }}

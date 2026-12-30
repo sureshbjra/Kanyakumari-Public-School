@@ -5,31 +5,37 @@
  * "ocean" is the navy scale, "sunrise" is the gold scale (names kept so all components share them).
  */
 @theme {
-  --color-ocean-50: #f4f6fa;
-  --color-ocean-100: #e4e9f2;
-  --color-ocean-200: #c8d2e3;
-  --color-ocean-300: #9daec9;
-  --color-ocean-400: #6e84a8;
-  --color-ocean-500: #4a628a;
-  --color-ocean-600: #344b72;
-  --color-ocean-700: #26395c;
-  --color-ocean-800: #1b2b48;
-  --color-ocean-900: #13203a;
-  --color-ocean-950: #0b1528;
+  --color-ocean-50: #f5f8fd;
+  --color-ocean-100: #e3eaf6;
+  --color-ocean-200: #c6d4ee;
+  --color-ocean-300: #98b0e0;
+  --color-ocean-400: #6487d2;
+  --color-ocean-500: #3a63c4;
+  --color-ocean-600: #2a4ea8;
+  --color-ocean-700: #1f3d8a;
+  --color-ocean-800: #17306e;
+  --color-ocean-900: #102454;
+  --color-ocean-950: #0a1838;
 
-  --color-sunrise-50: #fbf8f1;
-  --color-sunrise-100: #f4ecda;
-  --color-sunrise-200: #e9d8b2;
-  --color-sunrise-300: #dcbf83;
-  --color-sunrise-400: #cda55a;
-  --color-sunrise-500: #b98d3e;
-  --color-sunrise-600: #9a7330;
-  --color-sunrise-700: #7a5a26;
+  /* Royal blue: depth and energy on dark surfaces */
+  --color-royal-400: #4a74ea;
+  --color-royal-500: #2453d6;
+  --color-royal-600: #1c43b4;
 
-  --color-gold-400: #d4b06a;
-  --color-gold-500: #b98d3e;
+  --color-sunrise-50: #fff9ea;
+  --color-sunrise-100: #fdf0cc;
+  --color-sunrise-200: #f9df98;
+  --color-sunrise-300: #f4cd66;
+  --color-sunrise-400: #ebb843;
+  --color-sunrise-500: #d9a12b;
+  --color-sunrise-600: #96690f;
+  --color-sunrise-700: #7a550c;
 
-  --color-ivory: #faf8f3;
+  --color-gold-400: #ebb843;
+  --color-gold-500: #d9a12b;
+
+  /* Light cool tint for alternating sections (was cream) */
+  --color-ivory: #f5f8fd;
 
   --font-heading: var(--font-display), ui-serif, Georgia, serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -81,13 +87,41 @@
     content: "";
     @apply h-px w-8 bg-current;
   }
-  /* Highlighted word in a heading: gold italic serif */
+  /* Highlighted word in a heading: gold gradient italic serif */
   .text-gradient-sun {
-    @apply font-normal text-sunrise-600 italic;
+    @apply font-normal italic;
+    background-image: linear-gradient(100deg, #a86f06 0%, #d9a12b 45%, #b67b0a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    padding-right: 0.06em;
   }
   .text-white .text-gradient-sun,
   .text-white.text-gradient-sun {
-    @apply text-sunrise-300;
+    background-image: linear-gradient(100deg, #ffe7a3 0%, #f4cd66 50%, #ebb843 100%);
+  }
+  /* Rich navy to royal blue surface with depth */
+  .surface-royal {
+    background-color: #0a1838;
+    background-image:
+      radial-gradient(60% 80% at 100% 0%, rgba(36, 83, 214, 0.55) 0%, transparent 60%),
+      radial-gradient(40% 50% at 0% 100%, rgba(235, 184, 67, 0.12) 0%, transparent 70%),
+      linear-gradient(125deg, #0a1838 0%, #10265e 55%, #183a92 100%);
+  }
+  /* Header once scrolled: same navy to royal blue as the banners */
+  .nav-solid {
+    background-image: linear-gradient(90deg, rgba(10, 24, 56, 0.94) 0%, rgba(16, 38, 94, 0.94) 60%, rgba(24, 58, 146, 0.94) 100%);
+  }
+  /* Card that lifts with a soft blue shadow */
+  .lift {
+    @apply transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)];
+    box-shadow: 0 18px 40px -24px rgba(16, 38, 94, 0.45);
+  }
+  .group:hover .lift,
+  .lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 34px 70px -28px rgba(16, 38, 94, 0.55), 0 0 0 1px rgba(235, 184, 67, 0.25);
   }
   /* Decorative blurred shapes are retired in the refined design */
   .blob {

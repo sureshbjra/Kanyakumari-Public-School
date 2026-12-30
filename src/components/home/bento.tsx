@@ -43,7 +43,7 @@ export function Bento() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-80px" }}
-          className="mt-14 grid auto-rows-[minmax(180px,auto)] grid-cols-1 overflow-hidden rounded-2xl border-t border-l border-ocean-100 sm:grid-cols-2 md:grid-cols-4"
+          className="mt-14 grid auto-rows-[minmax(180px,auto)] grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-4"
         >
           {whyChoose.map((item) => {
             const Icon = icons[item.icon];
@@ -53,9 +53,9 @@ export function Bento() {
                 key={item.title}
                 variants={fadeUp}
                 className={cn(
-                  "group relative overflow-hidden border-r border-b border-ocean-100 p-7 transition-colors duration-500",
+                  "group relative rounded-2xl border border-ocean-100 p-7 shadow-[0_12px_32px_-20px_rgba(16,38,94,0.35)] transition-[transform,box-shadow,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
                   span[item.size],
-                  big ? "grain flex flex-col justify-end bg-ocean-950 text-white" : "bg-white hover:bg-ivory",
+                  big ? "grain surface-royal flex flex-col justify-end overflow-hidden text-white" : "bg-white hover:z-10 hover:-translate-y-1 hover:shadow-[0_28px_60px_-24px_rgba(16,38,94,0.45)]",
                 )}
               >
                 {big && (
@@ -66,14 +66,16 @@ export function Bento() {
                       sizes="(max-width:768px) 100vw, 50vw"
                       className="absolute inset-0 size-full opacity-60 transition-transform duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                     />
-                    <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ocean-950 via-ocean-950/60 to-ocean-950/10" />
+                    <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ocean-950 via-[#10265e]/60 to-royal-500/10" />
                   </>
                 )}
-                <Icon
-                  aria-hidden
-                  strokeWidth={1.4}
-                  className={cn("relative size-7", big ? "text-sunrise-300" : "text-sunrise-500")}
-                />
+                {big ? (
+                  <Icon aria-hidden strokeWidth={1.4} className="relative size-7 text-sunrise-300" />
+                ) : (
+                  <span className="relative grid size-12 place-items-center rounded-full bg-sunrise-50 text-sunrise-600 ring-1 ring-sunrise-200 transition-colors duration-500 group-hover:bg-sunrise-400 group-hover:text-ocean-950 group-hover:shadow-[0_8px_24px_-6px_rgba(235,184,67,0.8)]">
+                    <Icon aria-hidden strokeWidth={1.6} className="size-5" />
+                  </span>
+                )}
                 <h3 className={cn("relative mt-6 font-normal", big ? "max-w-sm text-3xl text-white sm:text-[2.4rem] sm:leading-tight" : "text-xl")}>
                   {item.title}
                 </h3>
@@ -83,7 +85,7 @@ export function Bento() {
                 {!big && (
                   <span
                     aria-hidden
-                    className="absolute inset-x-7 bottom-0 h-px origin-left scale-x-0 bg-sunrise-400 transition-transform duration-700 group-hover:scale-x-100"
+                    className="absolute inset-x-7 bottom-0 h-0.5 origin-left scale-x-0 bg-sunrise-400 transition-transform duration-700 group-hover:scale-x-100"
                   />
                 )}
               </motion.article>

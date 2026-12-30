@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <section className="grain relative flex min-h-[80svh] items-center overflow-hidden bg-ocean-950 pt-28 text-white">
+    <section className="grain relative flex min-h-[80svh] items-center overflow-hidden surface-royal pt-28 text-white">
       <div className="container-x relative">
         <p className="eyebrow text-sunrise-300">Page not found</p>
         <h1 className="mt-6 max-w-2xl text-[2.6rem] leading-[1.08] font-normal text-white sm:text-[3.6rem]">

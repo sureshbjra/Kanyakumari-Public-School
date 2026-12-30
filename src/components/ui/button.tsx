@@ -11,9 +11,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         /* Gold: the one call to action */
-        primary: "bg-sunrise-400 text-ocean-950 shadow-[0_8px_24px_-12px_rgba(185,141,62,0.7)] hover:bg-sunrise-300",
+        primary: "bg-gradient-to-b from-sunrise-300 to-sunrise-400 text-ocean-950 shadow-[0_12px_30px_-10px_rgba(235,184,67,0.8)] hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-10px_rgba(235,184,67,0.95)]",
         /* Navy: secondary actions on light backgrounds */
-        ocean: "bg-ocean-950 text-white hover:bg-ocean-800",
+        ocean: "bg-gradient-to-r from-ocean-950 to-royal-600 text-white shadow-[0_12px_30px_-12px_rgba(28,67,180,0.7)] hover:-translate-y-0.5",
         /* Hairline outline on dark backgrounds */
         glass: "border border-white/35 text-white hover:border-white hover:bg-white/10",
         outline: "border border-ocean-200 bg-white text-ocean-900 hover:border-ocean-900",
