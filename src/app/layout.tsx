@@ -1,0 +1,72 @@
+import type { Metadata, Viewport } from "next";
+import { Inter, Noto_Sans_Tamil, Outfit } from "next/font/google";
+import { Providers } from "@/components/providers";
+import "./globals.css";
+import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/footer";
+import { ScrollProgress } from "@/components/scroll-progress";
+import { MobileActionBar } from "@/components/mobile-action-bar";
+import { SchoolJsonLd } from "@/components/json-ld";
+import { school } from "@/data/school";
+
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const tamil = Noto_Sans_Tamil({ subsets: ["tamil"], weight: ["400", "600"], variable: "--font-noto-tamil", display: "swap" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(school.siteUrl),
+  title: {
+    default: "Kanyakumari Public School | ICSE & ISC School in Kanyakumari",
+    template: "%s | Kanyakumari Public School",
+  },
+  description:
+    "Kanyakumari Public School (Kaypeeyes), Kottaram East: an English-medium ICSE & ISC co-educational school from Nursery to Grade 12, serving Kanyakumari since 1980. Admissions open 2027–28.",
+  keywords: [
+    "Kanyakumari Public School",
+    "Kaypeeyes",
+    "ICSE school Kanyakumari",
+    "ISC school Kanyakumari",
+    "best school in Kanyakumari",
+    "English medium school Kottaram",
+    "CISCE school Tamil Nadu",
+    "school admission Kanyakumari 2027",
+    "Nagercoil ICSE school",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: school.name,
+    title: "Kanyakumari Public School | ICSE & ISC School in Kanyakumari",
+    description: "Rooted in excellence since 1980. ICSE & ISC education from Nursery to Grade 12. Admissions open 2027–28.",
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
+  category: "education",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0f2c5c",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-IN" className={`${outfit.variable} ${inter.variable} ${tamil.variable}`}>
+      <body>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
+          Skip to content
+        </a>
+        <Providers>
+          <ScrollProgress />
+          <Navbar />
+          <main id="main">{children}</main>
+          <Footer />
+          <MobileActionBar />
+        </Providers>
+        <SchoolJsonLd />
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import { facilities } from "@/data/school";
+import { PageHero } from "@/components/page-hero";
+import { FacilityCards } from "@/components/facility-cards";
+import { GalleryGrid } from "@/components/gallery-grid";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { AdmissionCTA } from "@/components/home/sections";
+
+export const metadata: Metadata = {
+  title: "Facilities: Classrooms, Labs, Library, Sports & Transport",
+  description: "Classrooms, science and computer labs, library, sports, arts, transport and safety at Kanyakumari Public School, Kottaram East, Kanyakumari.",
+  alternates: { canonical: "/facilities" },
+};
+
+export default function FacilitiesPage() {
+  return (
+    <>
+      <PageHero crumb="Facilities" eyebrow="Our campus" title="A campus made for curious minds" highlight="curious" text="Bright classrooms, labs, a library, sports and safe transport, all in one caring campus by the sea." />
+      <section className="py-24">
+        <div className="container-x">
+          <FacilityCards items={facilities} />
+        </div>
+      </section>
+      <section className="pb-16">
+        <div className="container-x">
+          <SectionHeading eyebrow="Around campus" title="A glimpse of school life" />
+          <div className="mt-10">
+            <GalleryGrid limit={8} showFilters={false} />
+          </div>
+        </div>
+      </section>
+      <AdmissionCTA />
+    </>
+  );
+}
