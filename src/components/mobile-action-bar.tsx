@@ -9,7 +9,7 @@ import { WhatsAppIcon } from "./ui/icons";
 export function MobileActionBar() {
   const wa = whatsappHref();
   const items = [
-    { href: telHref(school.phones[0]), label: "Call", icon: <Phone className="size-5" />, cls: "text-ocean-800" },
+    { href: telHref(school.mobile), label: "Call", icon: <Phone className="size-5" />, cls: "text-ocean-800" },
     { href: wa, label: "WhatsApp", icon: <WhatsAppIcon className="size-5" />, cls: "text-emerald-600" },
   ];
   return (

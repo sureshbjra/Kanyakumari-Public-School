@@ -15,7 +15,7 @@ export function ContactBlock({ heading = true }: { heading?: boolean }) {
       body: `${school.address.street}, ${school.address.city}, ${school.address.state} ${school.address.pincode}`,
       href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(school.mapQuery)}`,
     },
-    { icon: Phone, label: "Call the office", body: school.phones.join("  ·  "), href: telHref(school.phones[0]) },
+    { icon: Phone, label: "Call the office", body: school.phones.join("  ·  "), href: telHref(school.landline) },
     { icon: Mail, label: "Email", body: school.email.value, href: `mailto:${school.email.value}`, tbc: school.email.tbc },
     { icon: Clock, label: "Office hours", body: school.officeHours },
   ];

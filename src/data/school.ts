@@ -45,10 +45,13 @@ export const school = {
   geo: { lat: 8.1247, lng: 77.5136, tbc: true },
   mapQuery: "Kanyakumari Public School, Kottaram East, Kanyakumari 629702",
 
-  phones: ["04652 270287", "04652 271287"],
-  email: { value: "kanyakumaripublicschool80@gmail.com", tbc: true } as Confirmable<string>, // [TO CONFIRM]
-  // WhatsApp number not known yet. While null, the WhatsApp buttons open the enquiry form. [TO CONFIRM]
-  whatsapp: null as string | null,
+  // Confirmed by the school (Dec 30, 2026): office landline and mobile.
+  phones: ["04652 270 287", "+91 97917 88851"],
+  landline: "04652 270 287",
+  mobile: "+91 97917 88851",
+  email: { value: "kanyakumaripublicschool80@gmail.com" } as Confirmable<string>, // confirmed
+  // WhatsApp uses the school mobile. Set to null to send WhatsApp buttons to the enquiry form instead.
+  whatsapp: "+91 97917 88851" as string | null,
   officeHours: "Monday to Saturday, 8:30 AM to 5:30 PM",
   facebook: {
     label: "Kanyakumari Public School - Kaypeeyes",
@@ -60,7 +63,12 @@ export const school = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.kanyakumaripublicschool.in",
 };
 
-export const telHref = (p: string) => `tel:+91${p.replace(/\s/g, "").replace(/^0/, "")}`;
+/** E.164 form: "04652 270 287" -> "+914652270287", "+91 97917 88851" -> "+919791788851" */
+export const e164 = (p: string) => {
+  const d = p.replace(/\D/g, "");
+  return d.startsWith("91") && d.length === 12 ? `+${d}` : `+91${d.replace(/^0/, "")}`;
+};
+export const telHref = (p: string) => `tel:${e164(p)}`;
 
 export const whatsappHref = (text = "Hello, I would like to know about admissions 2027–28.") =>
   school.whatsapp
@@ -364,7 +372,7 @@ export const faqs = [
   { q: "Which classes are available?", a: "Classes run from Nursery to Grade 12." },
   { q: "Where is the school?", a: "Karuniapuram, Kottaram East, Kanyakumari, Tamil Nadu 629702." },
   { q: "When is the school office open?", a: "Monday to Saturday, 8:30 AM to 5:30 PM." },
-  { q: "How do I apply for admission?", a: "Call 04652 270287 or 04652 271287, visit the school office, or send the enquiry form on this website." },
+  { q: "How do I apply for admission?", a: "Call 04652 270 287 or +91 97917 88851, visit the school office, or send the enquiry form on this website." },
 ];
 
 export const showTbc = process.env.NEXT_PUBLIC_SHOW_TBC !== "false";

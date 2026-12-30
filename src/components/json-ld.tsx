@@ -1,4 +1,4 @@
-import { faqs, school } from "@/data/school";
+import { e164, faqs, school } from "@/data/school";
 
 export function SchoolJsonLd() {
   const data = {
@@ -12,7 +12,7 @@ export function SchoolJsonLd() {
     image: `${school.siteUrl}/opengraph-image`,
     foundingDate: String(school.founded),
     description: `${school.board} ${school.type.toLowerCase()}, ${school.medium}, ${school.classes}.`,
-    telephone: school.phones.map((p) => `+91 ${p.replace(/^0/, "")}`),
+    telephone: school.phones.map(e164),
     email: school.email.value,
     address: {
       "@type": "PostalAddress",

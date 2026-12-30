@@ -162,8 +162,8 @@ export function Navbar() {
                 <ButtonLink href="/admissions#enquiry" glow className="w-full">
                   Admission Enquiry {school.admissionsYear}
                 </ButtonLink>
-                <a href={telHref(school.phones[0])} className="flex items-center justify-center gap-2 text-sm text-ocean-100">
-                  <Phone className="size-4" /> {school.phones[0]}
+                <a href={telHref(school.mobile)} className="flex items-center justify-center gap-2 text-sm text-ocean-100">
+                  <Phone className="size-4" /> {school.mobile}
                 </a>
               </div>
             </motion.aside>

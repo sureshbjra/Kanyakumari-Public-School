@@ -36,11 +36,11 @@ SEO: per-page titles and descriptions, Open Graph image (`/opengraph-image`), sc
 
 ### Things to confirm with the school before going live
 
+Confirmed by the school: phone 04652 270 287, mobile and WhatsApp +91 97917 88851, email kanyakumaripublicschool80@gmail.com.
+
 Items marked `tbc: true` or `// [TO CONFIRM]` came from listing sites or are drafts. On the website they show a small **amber dot**. To hide the dots, set `NEXT_PUBLIC_SHOW_TBC=false`.
 
 - Principal's name (Mrs. Karuna David) and the principal's message (draft text)
-- Email (kanyakumaripublicschool80@gmail.com)
-- WhatsApp number (`whatsapp`, currently `null`: WhatsApp buttons open the enquiry form until it is set)
 - Facebook page link (currently a Facebook search link)
 - Exact map pin, website domain (`siteUrl` or `NEXT_PUBLIC_SITE_URL`)
 - ISC streams offered, age rules for Nursery/LKG/UKG, documents list
