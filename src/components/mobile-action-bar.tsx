@@ -42,7 +42,7 @@ export function MobileActionBar() {
 
         {/* 1. CALL — animated golden ringing badge */}
         <motion.a
-          href={telHref(school.mobile)}
+          href={telHref(school.phones[0])}
           aria-label="Call school office"
           whileTap={{ scale: 0.92 }}
           transition={{ type: "spring", stiffness: 450, damping: 22 }}
