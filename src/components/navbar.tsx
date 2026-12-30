@@ -67,13 +67,13 @@ export function Navbar() {
             "container-x flex h-16 items-center justify-between gap-4 sm:h-20",
           )}
         >
-          <Link href="/" className="flex items-center gap-3" aria-label={`${school.name} home`}>
-            <Crest className="size-10 shrink-0" />
-            <span className="leading-tight">
-              <span className="block font-heading text-[16px] font-medium tracking-tight text-white sm:text-[18px]">
+          <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label={`${school.name} home`}>
+            <Crest className="size-8 shrink-0 sm:size-10" />
+            <span className="min-w-0 leading-tight">
+              <span className="block whitespace-nowrap font-heading text-[clamp(11.5px,3.6vw,17px)] font-semibold tracking-tight text-white sm:text-[17.5px]">
                 Kanyakumari Public School
               </span>
-              <span className="mt-0.5 block text-[10px] font-medium tracking-[0.22em] text-sunrise-300 uppercase">
+              <span className="mt-0.5 block whitespace-nowrap text-[9.5px] font-medium tracking-[0.18em] text-sunrise-300 uppercase sm:text-[10px] sm:tracking-[0.22em]">
                 ICSE · ISC · Est. 1980
               </span>
             </span>
@@ -137,8 +137,8 @@ export function Navbar() {
               <div aria-hidden className="pointer-events-none absolute -top-32 -right-24 hidden size-[28rem] md:block rounded-full bg-sunrise-400/20 blur-3xl" />
               <div className="container-x relative flex min-h-full flex-col pb-8">
                 <div className="flex h-16 items-center justify-between sm:h-20">
-                  <span className="flex items-center gap-3 font-heading text-lg">
-                    <Crest className="size-9" /> <span className="hidden min-[400px]:inline">Kanyakumari Public School</span>
+                  <span className="flex min-w-0 items-center gap-2.5 font-heading text-[clamp(13px,3.9vw,18px)] font-semibold">
+                    <Crest className="size-8 shrink-0 sm:size-9" /> <span className="whitespace-nowrap">Kanyakumari Public School</span>
                   </span>
                   <motion.button
                     type="button"

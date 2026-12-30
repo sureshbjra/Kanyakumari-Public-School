@@ -5,12 +5,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Loader2, Send } from "lucide-react";
 import { school, telHref, whatsappHref } from "@/data/school";
 import { Button } from "./ui/button";
+import { ClassPicker } from "./ui/class-picker";
 import { cn } from "@/lib/utils";
 
 type Values = { parent: string; phone: string; child: string; grade: string; message: string };
 const empty: Values = { parent: "", phone: "", child: "", grade: "", message: "" };
-
-const grades = ["Nursery", "LKG", "UKG", ...Array.from({ length: 12 }, (_, i) => `Grade ${i + 1}`)];
 
 function validate(v: Values) {
   const e: Partial<Record<keyof Values, string>> = {};
@@ -49,12 +48,12 @@ export function EnquiryForm({ className }: { className?: string }) {
 
   const field = (k: keyof Values) =>
     cn(
-      "peer w-full rounded-lg border bg-white px-4 pt-5 pb-2 text-ocean-950 outline-none transition-all duration-200 placeholder-transparent focus:ring-4",
+      "peer w-full rounded-xl border bg-white px-4 pt-5 pb-2.5 text-ocean-950 outline-none transition-all duration-200 placeholder-transparent focus:ring-4",
       touched[k] && errors[k]
         ? "border-rose-300 focus:border-rose-400 focus:ring-rose-100"
         : touched[k] && !errors[k]
           ? "border-emerald-300 focus:border-emerald-400 focus:ring-emerald-100"
-          : "border-ocean-200/80 focus:border-ocean-900 focus:ring-ocean-100",
+          : "border-ocean-200/80 hover:border-ocean-400 focus:border-ocean-900 focus:ring-ocean-100",
     );
   const label =
     "pointer-events-none absolute top-1.5 left-4 text-[11px] font-semibold text-slate-500 transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-sm peer-placeholder-shown:font-normal peer-focus:top-1.5 peer-focus:text-[11px] peer-focus:font-semibold peer-focus:text-sunrise-600";
@@ -75,7 +74,7 @@ export function EnquiryForm({ className }: { className?: string }) {
   );
 
   return (
-    <div id="enquiry" className={cn("relative scroll-mt-28 overflow-hidden rounded-2xl border border-ocean-100 bg-white p-6 shadow-[0_30px_80px_-30px_rgba(16,38,94,0.35)] sm:p-10", className)}>
+    <div id="enquiry" className={cn("relative scroll-mt-28 rounded-3xl border border-ocean-100 bg-white/95 p-6 shadow-[0_32px_80px_-28px_rgba(16,38,94,0.32)] backdrop-blur-xl sm:p-10", className)}>
       <AnimatePresence mode="wait">
         {state !== "done" ? (
           <motion.form key="form" onSubmit={onSubmit} noValidate exit={{ opacity: 0, y: -10 }} className="space-y-4">
@@ -107,16 +106,17 @@ export function EnquiryForm({ className }: { className?: string }) {
                 <Err k="child" />
               </div>
               <div>
-                <div className="relative">
-                  <select id="grade" value={v.grade} onChange={set("grade")} onBlur={blur("grade")} className={cn(field("grade"), "appearance-none")} aria-invalid={!!(touched.grade && errors.grade)}>
-                    <option value="" disabled>Choose…</option>
-                    {grades.map((g) => (
-                      <option key={g}>{g}</option>
-                    ))}
-                  </select>
-                  <label htmlFor="grade" className="pointer-events-none absolute top-1.5 left-4 text-[11px] font-semibold text-slate-500">Class seeking admission</label>
-                  <span aria-hidden className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-ocean-500">▾</span>
-                </div>
+                <ClassPicker
+                  id="grade"
+                  value={v.grade}
+                  onChange={(grade) => {
+                    setV((p) => ({ ...p, grade }));
+                    setTouched((t) => ({ ...t, grade: true }));
+                  }}
+                  onBlur={blur("grade")}
+                  invalid={!!(touched.grade && errors.grade)}
+                  valid={!!(touched.grade && !errors.grade)}
+                />
                 <Err k="grade" />
               </div>
             </div>
