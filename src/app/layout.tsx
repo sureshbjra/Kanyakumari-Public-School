@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Montserrat, Plus_Jakarta_Sans } from "next/font/google";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
@@ -10,9 +10,9 @@ import { SchoolJsonLd } from "@/components/json-ld";
 import { school } from "@/data/school";
 import { canon } from "@/lib/utils";
 
-const display = Playfair_Display({
+const display = Montserrat({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",

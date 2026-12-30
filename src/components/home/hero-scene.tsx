@@ -32,7 +32,7 @@ export default function HeroScene() {
           ? "transform 1.15s cubic-bezier(0.22, 1, 0.36, 1)"
           : "transform 0.28s ease-out";
         el.style.transition = tr;
-        el.style.transform = `scale(1.06) translate3d(${(-nx * 20).toFixed(1)}px, ${(-ny * 12).toFixed(1)}px, 0) rotateX(${(-ny * 1.6).toFixed(2)}deg) rotateY(${(nx * 2).toFixed(2)}deg)`;
+        el.style.transform = `scale(1.025) translate3d(${(-nx * 14).toFixed(1)}px, ${(-ny * 8).toFixed(1)}px, 0) rotateX(${(-ny * 1.4).toFixed(2)}deg) rotateY(${(nx * 1.8).toFixed(2)}deg)`;
         if (sun) {
           sun.style.transition = tr;
           sun.style.transform = `translate(-50%, -50%) translate3d(${(nx * 14).toFixed(1)}px, ${(ny * 8).toFixed(1)}px, 0)`;
@@ -64,7 +64,7 @@ export default function HeroScene() {
         <div
           ref={media}
           className="size-full will-change-transform"
-          style={{ transform: "scale(1.06)" }}
+          style={{ transform: "scale(1.025)" }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -75,7 +75,7 @@ export default function HeroScene() {
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            className="hero-zoom size-full object-cover object-[66%_45%] sm:object-[60%_46%] lg:object-[50%_46%]"
+            className="hero-zoom size-full object-cover object-[66%_62%] sm:object-[60%_60%] lg:object-[50%_62%]"
           />
         </div>
       </div>

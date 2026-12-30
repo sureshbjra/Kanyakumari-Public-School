@@ -37,7 +37,7 @@
   /* Light cool tint for alternating sections */
   --color-ivory: #f5f8fd;
 
-  --font-heading: var(--font-display), ui-serif, Georgia, serif;
+  --font-heading: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 1rem;
@@ -79,9 +79,8 @@
   }
   img { max-width: 100%; }
   h1, h2, h3, h4 {
-    @apply font-heading text-ocean-950;
-    letter-spacing: -0.02em;
-    font-optical-sizing: auto;
+    @apply font-heading font-semibold text-ocean-950;
+    letter-spacing: -0.025em;
   }
   ::selection {
     @apply bg-sunrise-200 text-ocean-950;
@@ -171,9 +170,9 @@
     @apply h-px w-8 bg-current;
   }
 
-  /* Highlighted word in a heading: gold gradient italic serif */
+  /* Highlighted word in a heading: bold gold gradient italic */
   .text-gradient-sun {
-    @apply font-normal italic;
+    @apply font-bold italic;
     background-image: linear-gradient(100deg var(--in-oklab), #7d5200 0%, #b57c0c 48%, #8f5e03 100%);
     -webkit-background-clip: text;
     background-clip: text;
