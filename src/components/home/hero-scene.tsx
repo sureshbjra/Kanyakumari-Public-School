@@ -68,14 +68,14 @@ export default function HeroScene() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={`${basePath}/photos/kanyakumari-school-hero.jpg`}
+            src={`${basePath}/photos/kanyakumari-campus-hero.jpg`}
             alt=""
             width={1600}
             height={900}
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            className="hero-zoom size-full object-cover object-[56%_52%]"
+            className="hero-zoom size-full object-cover object-[66%_45%] sm:object-[60%_46%] lg:object-[50%_46%]"
           />
         </div>
       </div>
@@ -83,7 +83,7 @@ export default function HeroScene() {
       {/* Subtle atmospheric golden dawn shimmer aligned with the Kanyakumari horizon */}
       <div
         ref={glow}
-        className="animate-glow-pulse pointer-events-none absolute top-[45%] left-[31%] hidden size-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-45 mix-blend-screen lg:block"
+        className="animate-glow-pulse pointer-events-none absolute top-[43%] left-[25%] hidden size-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40 mix-blend-screen lg:block"
         style={{
           background:
             "radial-gradient(circle, rgba(255,232,163,0.34) 0%, rgba(255,196,74,0.12) 45%, transparent 72%)",
