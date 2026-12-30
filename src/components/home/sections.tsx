@@ -229,9 +229,10 @@ export function EventsAndGallery() {
               <Photo name={list[0].photo} sizes="(max-width:1024px) 100vw, 58vw" className="aspect-[16/11] w-full" />
             </div>
           </Reveal>
-          <Stagger as="ol" className="border-t border-ocean-200/70 lg:col-span-5">
+          <div className="lg:col-span-5">
+          <Stagger as="ol" className="border-t border-ocean-200/70">
             {list.map((e) => (
-              <StaggerItem key={e.title} className="border-b border-ocean-200/70 py-6">
+              <StaggerItem as="li" key={e.title} className="border-b border-ocean-200/70 py-6">
                 <div className="flex items-baseline justify-between gap-4">
                   <p className="text-[11px] font-semibold tracking-[0.22em] text-sunrise-600 uppercase">{e.category}</p>
                   <p className="text-xs text-slate-500">{e.date}</p>
@@ -243,10 +244,11 @@ export function EventsAndGallery() {
                 <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">{e.text}</p>
               </StaggerItem>
             ))}
-            <Reveal className="pt-8">
-              <ViewAllLink href="/news-events">News & events</ViewAllLink>
-            </Reveal>
           </Stagger>
+          <Reveal className="pt-8">
+            <ViewAllLink href="/news-events">News & events</ViewAllLink>
+          </Reveal>
+          </div>
         </div>
         <div className="mt-20">
           <GalleryGrid limit={8} showFilters={false} />
@@ -274,7 +276,7 @@ export function NoticeBoard() {
         />
         <Stagger as="ul" className="border-t border-ocean-100">
           {notices.map((n) => (
-            <StaggerItem key={n.title} className="group grid grid-cols-[7rem_1fr] items-baseline gap-4 border-b border-ocean-100 py-5 sm:grid-cols-[8rem_1fr_auto]">
+            <StaggerItem as="li" key={n.title} className="group grid grid-cols-[7rem_1fr] items-baseline gap-4 border-b border-ocean-100 py-5 sm:grid-cols-[8rem_1fr_auto]">
               <span className="text-[11px] font-semibold tracking-[0.2em] text-sunrise-600 uppercase">{n.tag}</span>
               <span className="text-[16px] text-ocean-950">
                 {n.title}
